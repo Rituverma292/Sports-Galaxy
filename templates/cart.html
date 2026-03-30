@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Shopping Cart</title>
+<style>
+body{
+  font-family:Arial;
+  background:#f5f5f5;
+  padding:20px;
+}
+.container{
+  max-width:1000px;
+  margin:auto;
+  background:#fff;
+  padding:20px;
+  border-radius:10px;
+}
+.cart-item{
+  display:grid;
+  grid-template-columns:80px 1fr 150px 100px 50px;
+  gap:15px;align-items:center;
+  border-bottom:1px solid #eee;
+  padding:10px 0;
+}
+.cart-item img{
+  width:80px;
+  border-radius:8px;
+}
+.qty button{
+  padding:4px 8px;
+}
+.summary{
+  margin-top:20px;
+  text-align:right;}
+.checkout{
+  background:#e63946;
+  color:white;
+  padding:12px 25px;
+  border:none;
+  border-radius:6px;
+  cursor:pointer;
+  font-size:16px;
+}
+button{
+background:#e63946;
+color:white;
+padding:12px 25px;
+border:none;
+border-radius:6px;
+cursor:pointer;
+font-size:16px;
+}
+
+button:hover{
+background:#e63946;
+}
+
+.remove{
+  cursor:pointer;
+  color:red;
+  font-weight:bold;
+  }
+</style>
+</head>
+
+<body>
+<div class="container">
+<h2>🛒 Your Shopping Cart</h2>
+
+<div id="cart"></div>
+
+<div class="summary">
+  <h3 id="subtotal"></h3>
+  <h3>Shipping:₹100 </h3>
+  <h2 id="total"></h2>
+  <a href="{% url 'pay' %}"> <button onclick="goToCheckout()">Proceed to Pay</button></a>
+</div>
+</div>
+<script>
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+function render(){
+
+let html = "";
+let subtotal = 0;
+
+if(cart.length === 0){
+document.getElementById("cart").innerHTML = "<p>Your cart is empty</p>";
+document.getElementById("subtotal").innerText = "Subtotal: ₹0";
+document.getElementById("total").innerText = "Total: ₹0";
+return;
+}
+
+cart.forEach((p,i)=>{
+
+subtotal += p.price * p.qty;
+
+html += `
+<div class="cart-item">
+
+<img src="${p.img || ''}">
+
+<div>
+<h4>${p.name}</h4>
+<p>₹${p.price}</p>
+</div>
+
+<div class="qty">
+<button onclick="updateQty(${i},-1)">-</button>
+${p.qty}
+<button onclick="updateQty(${i},1)">+</button>
+</div>
+
+<strong>₹${p.price * p.qty}</strong>
+
+<span class="remove" onclick="removeItem(${i})">✖</span>
+
+</div>
+`;
+
+});
+
+let shipping = cart.length > 0 ? 100 : 0;
+let total = subtotal + shipping;
+
+document.getElementById("cart").innerHTML = html;
+document.getElementById("subtotal").innerText = "Subtotal: ₹" + subtotal;
+document.getElementById("total").innerText = "Total: ₹" + total;
+
+}
+
+function updateQty(i,change){
+
+cart[i].qty += change;
+
+if(cart[i].qty <= 0){
+cart.splice(i,1);
+}
+
+save();
+
+}
+
+function removeItem(i){
+
+cart.splice(i,1);
+
+save();
+
+}
+
+function save(){
+
+localStorage.setItem("cart",JSON.stringify(cart));
+
+render();
+
+}
+
+render();
+
+</script></body>
+</html>

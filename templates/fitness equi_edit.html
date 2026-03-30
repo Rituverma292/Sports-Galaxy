@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Category fitness</title>
+
+   <style>
+    /* ===== Products Section ===== */
+    .products-section {
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 0 15px;
+    }
+
+    .products-container h2 {
+      margin-bottom: 20px;
+      font-size: 22px;
+      color: #222;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+    }
+
+    .product-card {
+      background: #fff;
+      border-radius: 10px;
+      padding: 15px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+      transition: 0.3s;
+      cursor: pointer;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.12);
+    }
+
+    .product-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    .product-card h3 {
+      font-size: 16px;
+      margin: 10px 0 5px;
+    }
+
+    .product-card p {
+      font-weight: bold;
+      color: #e63946;
+    }
+
+
+
+
+
+ /* ===== ===========product cart sachin ===== */
+.btn-group{
+  display:flex;
+  gap:10px;
+  margin-top:10px;
+}
+
+.btn-group button{
+  flex:1;
+  padding:8px;
+  border:none;
+  border-radius:6px;
+  cursor:pointer;
+  background:#222;
+  color:white;
+}
+
+.btn-group .buy{
+  background:#e63946;
+}
+
+
+    
+  </style>
+
+  {% include 'header.html' %}
+
+  <!-- ===== Fitness Equipment Product Grid ===== -->
+  <section class="products-section">
+    <div class="products-container">
+      <h2>Fitness Equipment</h2>
+
+      <div class="product-grid">
+
+<!--   sachin -->
+
+        <div class="product-card">
+            <img src="https://www.gosportsart.com/wp-content/uploads/2019/04/1-SA_18-Verde-Treadmills-075-edit.jpg">
+            <h3>Treadmill Machine</h3>
+            <p>₹17,999</p>
+            <div class="btn-group">
+          <button onclick="addToCart('Treadmill Machine',17999,'https://www.gosportsart.com/wp-content/uploads/2019/04/1-SA_18-Verde-Treadmills-075-edit.jpg')">Add to Cart</button>
+         <button class="buy" onclick="buyNow('Treadmill Machine',17999,'https://www.gosportsart.com/wp-content/uploads/2019/04/1-SA_18-Verde-Treadmills-075-edit.jpg')">Buy Now</button>
+          </div>
+        </div>
+<!--   sachin -->
+
+       
+
+        <div class="product-card">
+          <img src="https://www.hussle.com/blog/wp-content/uploads/2021/03/shutterstock_1012770097-min-scaled.jpg" alt="Dumbbells">
+          <h3>Dumbbells Set</h3>
+          <p>₹4,999</p>
+           <div class="btn-group">
+          <button onclick="addToCart('Dumbbells Set',4999,'https://www.hussle.com/blog/wp-content/uploads/2021/03/shutterstock_1012770097-min-scaled.jpg')">Add to Cart</button>
+         <button class="buy" onclick="buyNow('Dumbbells Set',4999,'https://www.hussle.com/blog/wp-content/uploads/2021/03/shutterstock_1012770097-min-scaled.jpg')">Buy Now</button>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <img src="https://www.garagegymreviews.com/wp-content/uploads/pyhigh-s7-indoor-cycling-bike-review.png" alt="Exercise Bike">
+          <h3>Exercise Bike</h3>
+          <p>₹12,499</p>
+          <div class="btn-group">
+          <button onclick="addToCart('Exercise Bike',12999,'https://www.garagegymreviews.com/wp-content/uploads/pyhigh-s7-indoor-cycling-bike-review.png')">Add to Cart</button>
+         <button class="buy" onclick="buyNow('Exercise Bike',12999,'https://www.garagegymreviews.com/wp-content/uploads/pyhigh-s7-indoor-cycling-bike-review.png')">Buy Now</button>
+          </div>
+
+        </div>
+
+        <div class="product-card">
+          <img src="https://i5.walmartimages.com/seo/LEEKEY-Resistance-Band-Set-Pull-Up-Assist-Bands-Stretch-Exercise-Mobility-Powerlifting-Men-Woman-Training-Physical-Therapy-Home-Workouts-With-Non-sli_000ef800-22aa-4197-a3b6-fa77a9b12ba5.792ad70d70e0599f6b6a42bf21657a8e.jpeg" alt="Resistance Bands">
+          <h3>Resistance Bands</h3>
+          <p>₹799</p>
+
+           <div class="btn-group">
+          <button onclick="addToCart('Resistance Bands',799,'https://i5.walmartimages.com/seo/LEEKEY-Resistance-Band-Set-Pull-Up-Assist-Bands-Stretch-Exercise-Mobility-Powerlifting-Men-Woman-Training-Physical-Therapy-Home-Workouts-With-Non-sli_000ef800-22aa-4197-a3b6-fa77a9b12ba5.792ad70d70e0599f6b6a42bf21657a8e.jpeg')">Add to Cart</button>
+         <button class="buy" onclick="buyNow('Resistance Bands',799,'https://i5.walmartimages.com/seo/LEEKEY-Resistance-Band-Set-Pull-Up-Assist-Bands-Stretch-Exercise-Mobility-Powerlifting-Men-Woman-Training-Physical-Therapy-Home-Workouts-With-Non-sli_000ef800-22aa-4197-a3b6-fa77a9b12ba5.792ad70d70e0599f6b6a42bf21657a8e.jpeg')">Buy Now</button>
+          </div>
+
+        </div>
+
+        <div class="product-card">
+          <img src="https://media.istockphoto.com/photos/old-kettlebell-16-kg-isolated-on-white-background-picture-id676499628?k=6&m=676499628&s=612x612&w=0&h=s2oxG8r2oXCjFwL1p5xXykbi2qNixN0llbaXKtAjdJ0=" alt="Kettlebell">
+          <h3>Kettlebell</h3>
+          <p>₹1,299</p>
+
+           <div class="btn-group">
+          <button onclick="addToCart('Kettlebell',12999,'https://media.istockphoto.com/photos/old-kettlebell-16-kg-isolated-on-white-background-picture-id676499628?k=6&m=676499628&s=612x612&w=0&h=s2oxG8r2oXCjFwL1p5xXykbi2qNixN0llbaXKtAjdJ0=')">Add to Cart</button>
+         <button class="buy" onclick="buyNow('Kettlebell',12999,'https://media.istockphoto.com/photos/old-kettlebell-16-kg-isolated-on-white-background-picture-id676499628?k=6&m=676499628&s=612x612&w=0&h=s2oxG8r2oXCjFwL1p5xXykbi2qNixN0llbaXKtAjdJ0=')">Buy Now</button>
+          </div>
+
+        </div>
+
+        <div class="product-card">
+          <img src="https://tse1.mm.bing.net/th/id/OIP.dAiBnkqu2rUjJcIDDjTK2gHaHa?pid=Api&P=0&w=300&h=300" alt="Pullup Bar">
+          <h3>Pull-up Bar</h3>
+          <p>₹999</p>
+
+           <div class="btn-group">
+          <button onclick="addToCart('Pull-up Bar',999,'https://tse1.mm.bing.net/th/id/OIP.dAiBnkqu2rUjJcIDDjTK2gHaHa?pid=Api&P=0&w=300&h=300')">Add to Cart</button>
+         <button class="buy" onclick="buyNow('TPull-up Bar',999,'https://tse1.mm.bing.net/th/id/OIP.dAiBnkqu2rUjJcIDDjTK2gHaHa?pid=Api&P=0&w=300&h=300')">Buy Now</button>
+          </div>
+
+        </div>
+
+        <div class="product-card">
+          <img src="https://mobileimages.lowes.com/productimages/d029a092-d292-426e-a92c-d3285e948c80/42210124.jpg?size=pdhi" alt="Yoga Mat">
+          <h3>Yoga Mat</h3>
+          <p>₹499</p>
+
+           <div class="btn-group">
+          <button onclick="addToCart('Yoga Mat',499,'https://mobileimages.lowes.com/productimages/d029a092-d292-426e-a92c-d3285e948c80/42210124.jpg?size=pdhi')">Add to Cart</button>
+         <button class="buy" onclick="buyNow('Yoga Mat',499,'https://mobileimages.lowes.com/productimages/d029a092-d292-426e-a92c-d3285e948c80/42210124.jpg?size=pdhi')">Buy Now</button>
+          </div>
+
+        </div>
+
+        <div class="product-card">
+          <img src="https://m.media-amazon.com/images/I/61GzXXuNddL._SL1500_.jpg" alt="Hand Grip">
+          <h3>Hand Grip</h3>
+          <p>₹199</p>
+
+           <div class="btn-group">
+          <button onclick="addToCart('Hand Grip',199,'https://m.media-amazon.com/images/I/61GzXXuNddL._SL1500_.jpg')">Add to Cart</button>
+         <button class="buy" onclick="buyNow('Hand Grip',199,'https://m.media-amazon.com/images/I/61GzXXuNddL._SL1500_.jpg')">Buy Now</button>
+          </div>
+
+        </div>
+
+        <div class="product-card">
+          <img src="https://stadia-sports.co.uk/wp-content/uploads/2015/05/Skipping-rope-scaled.jpg" alt="Skipping Rope">
+          <h3>Skipping Rope</h3>
+          <p>₹149</p>
+
+           <div class="btn-group">
+          <button onclick="addToCart('Skipping Rope',149,'https://stadia-sports.co.uk/wp-content/uploads/2015/05/Skipping-rope-scaled.jpg')">Add to Cart</button>
+         <button class="buy" onclick="buyNow('Skipping Rope',149,'https://stadia-sports.co.uk/wp-content/uploads/2015/05/Skipping-rope-scaled.jpg')">Buy Now</button>
+          </div>
+
+        </div>
+
+        <div class="product-card">
+          <img src="https://thumbs.dreamstime.com/b/bench-press-weights-barbell-empty-gym-bench-press-empty-gym-272775296.jpg" alt="Bench Press">
+        
+          <h3>Bench Press</h3>
+          <p>₹8,999</p>
+           <div class="btn-group">
+          <button onclick="addToCart('Bench Press',8999,'https://thumbs.dreamstime.com/b/bench-press-weights-barbell-empty-gym-bench-press-empty-gym-272775296.jpg')">Add to Cart</button>
+         <button class="buy" onclick="buyNow('Bench Press',8999,'https://thumbs.dreamstime.com/b/bench-press-weights-barbell-empty-gym-bench-press-empty-gym-272775296.jpg')">Buy Now</button>
+          </div>
+
+        </div>
+
+        
+
+        <div class="product-card">
+          <img src="https://www.technogym.com/media/catalog/product/cache/1/image/040ec09b1e35df139433887a97daa66f/s/e/selection_pro_leg_press_hero.jpg" alt="Bench Press">
+        
+          <h3>Leg Press</h3>
+          <p>₹11,999</p>
+
+           <div class="btn-group">
+          <button onclick="addToCart('Leg Press',11999,'https://www.technogym.com/media/catalog/product/cache/1/image/040ec09b1e35df139433887a97daa66f/s/e/selection_pro_leg_press_hero.jpg')">Add to Cart</button>
+         <button class="buy" onclick="buyNow('Leg Press',11999,'https://www.technogym.com/media/catalog/product/cache/1/image/040ec09b1e35df139433887a97daa66f/s/e/selection_pro_leg_press_hero.jpg')">Buy Now</button>
+          </div>
+
+        </div>
+
+        <div class="product-card">
+          <img src="https://i5.walmartimages.com/seo/GIKPAL-50lbs-Weight-Plates-2-Inch-Rubber-Coated-Olympic-Plate-Strength-Training-Weightlifting-Home-Gym-Solid-Cast-Iron-Bumper-Barbell_2617362b-dbb7-4576-8adc-4dbbc104b3a9.452354b4229616f2579a17f8f5227339.jpeg?odnHeight=424&odnWidth=424&odnBg=FFFFFF" alt="Weight plates">
+        
+          <h3>Weight Plates</h3>
+          <p>₹2,999</p>
+
+           <div class="btn-group">
+          <button onclick="addToCart('Weight Plates',2999,'https://i5.walmartimages.com/seo/GIKPAL-50lbs-Weight-Plates-2-Inch-Rubber-Coated-Olympic-Plate-Strength-Training-Weightlifting-Home-Gym-Solid-Cast-Iron-Bumper-Barbell_2617362b-dbb7-4576-8adc-4dbbc104b3a9.452354b4229616f2579a17f8f5227339.jpeg?odnHeight=424&odnWidth=424&odnBg=FFFFFF')">Add to Cart</button>
+         <button class="buy" onclick="buyNow('Weight Plates',2999,'https://i5.walmartimages.com/seo/GIKPAL-50lbs-Weight-Plates-2-Inch-Rubber-Coated-Olympic-Plate-Strength-Training-Weightlifting-Home-Gym-Solid-Cast-Iron-Bumper-Barbell_2617362b-dbb7-4576-8adc-4dbbc104b3a9.452354b4229616f2579a17f8f5227339.jpeg?odnHeight=424&odnWidth=424&odnBg=FFFFFF')">Buy Now</button>
+          </div>
+
+        </div>
+
+        <div class="product-card">
+          <img src="https://www.northernfitness.ca/cdn/shop/files/3073-01.webp?v=1703294726&width=1080" alt="Cable Machine">
+        
+          <h3>Cable Machine</h3>
+          <p>₹20,000</p>
+
+           <div class="btn-group">
+          <button onclick="addToCart('Cable Machine',20000,'https://www.northernfitness.ca/cdn/shop/files/3073-01.webp?v=1703294726&width=1080')">Add to Cart</button>
+         <button class="buy" onclick="buyNow('Cable Machine',20000,'https://www.northernfitness.ca/cdn/shop/files/3073-01.webp?v=1703294726&width=1080')">Buy Now</button>
+          </div>
+
+        </div>
+
+        <div class="product-card">
+          <img src="https://www.lifefitness.com.au/wp-content/uploads/2024/05/Olympic-Squat-Rack_LBR-OS.jpg" alt="Squart Rack">
+          <h3>Squart Rack</h3>
+          <p>₹30,000</p>
+
+           <div class="btn-group">
+          <button onclick="addToCart('Squart Rack',30000,'https://www.lifefitness.com.au/wp-content/uploads/2024/05/Olympic-Squat-Rack_LBR-OS.jpg')">Add to Cart</button>
+         <button class="buy" onclick="buyNow('Squart Rack',30000,'https://www.lifefitness.com.au/wp-content/uploads/2024/05/Olympic-Squat-Rack_LBR-OS.jpg')">Buy Now</button>
+          </div>
+
+        </div>
+
+        <div class="product-card">
+          <img src="https://tse2.mm.bing.net/th/id/OIP.-Upehl31qmsrAcvd1LhZDQHaFP?pid=Api&P=0&h=180" alt="trap Bar">
+          <h3>Trap Bar</h3>
+          <p>₹19,999</p>
+
+           <div class="btn-group">
+          <button onclick="addToCart('Trap Bar',19999,'https://tse2.mm.bing.net/th/id/OIP.-Upehl31qmsrAcvd1LhZDQHaFP?pid=Api&P=0&h=180')">Add to Cart</button>
+         <button class="buy" onclick="buyNow('Trap Bar',19999,'https://tse2.mm.bing.net/th/id/OIP.-Upehl31qmsrAcvd1LhZDQHaFP?pid=Api&P=0&h=180')">Buy Now</button>
+          </div>
+
+        </div>
+
+        <div class="product-card">
+          <img src="https://cdn.shopify.com/s/files/1/0916/1708/products/Power-Dip-Station-black-01-DSC00953_8b93ed85-005d-4958-ad4c-a0992540da22_2048x2048.jpg?v=1613354373" alt="Dip Station">
+          <h3>Dip Station</h3>
+          <p>₹15,999</p>
+
+           <div class="btn-group">
+          <button onclick="addToCart('Dip Station',15999,'https://cdn.shopify.com/s/files/1/0916/1708/products/Power-Dip-Station-black-01-DSC00953_8b93ed85-005d-4958-ad4c-a0992540da22_2048x2048.jpg?v=1613354373')">Add to Cart</button>
+         <button class="buy" onclick="buyNow('Dip Station',15999,'https://cdn.shopify.com/s/files/1/0916/1708/products/Power-Dip-Station-black-01-DSC00953_8b93ed85-005d-4958-ad4c-a0992540da22_2048x2048.jpg?v=1613354373')">Buy Now</button>
+          </div>
+
+        </div>
+
+        <div class="product-card">
+          <img src="https://img.freepik.com/premium-photo/heavy-tire-hammer-training-gym_392895-163202.jpg" alt="Tyre">
+          <h3>Tyre</h3>
+          <p>₹8,999</p>
+
+           <div class="btn-group">
+          <button onclick="addToCart('Tyre',8999,'https://img.freepik.com/premium-photo/heavy-tire-hammer-training-gym_392895-163202.jpg')">Add to Cart</button>
+         <button class="buy" onclick="buyNow('Tyre',8999,'https://img.freepik.com/premium-photo/heavy-tire-hammer-training-gym_392895-163202.jpg')">Buy Now</button>
+          </div>
+
+        </div>
+
+        <div class="product-card">
+          <img src="https://adventurefitness.club/wp-content/uploads/2021/01/battle-ropes.jpeg" alt="Battle rope">
+        
+          <h3>Battle Rope</h3>
+          <p>₹5,999</p>
+
+           <div class="btn-group">
+          <button onclick="addToCart('Battle Rope',5999,'https://adventurefitness.club/wp-content/uploads/2021/01/battle-ropes.jpeg')">Add to Cart</button>
+         <button class="buy" onclick="buyNow('Battle Rope',5999,'https://adventurefitness.club/wp-content/uploads/2021/01/battle-ropes.jpeg')">Buy Now</button>
+          </div>
+
+        </div>
+
+        <div class="product-card">
+          <img src="https://thumbs.dreamstime.com/b/png-punching-bag-against-transparent-background-fitness-gym-training-boxing-equipment-concepts-png-punching-bag-against-381609792.jpg" alt="Punching bag">
+        
+          <h3>Punching Bag</h3>
+          <p>₹3,999</p>
+
+           <div class="btn-group">
+          <button onclick="addToCart('Punching Bag',3999,'https://thumbs.dreamstime.com/b/png-punching-bag-against-transparent-background-fitness-gym-training-boxing-equipment-concepts-png-punching-bag-against-381609792.jpg')">Add to Cart</button>
+         <button class="buy" onclick="buyNow('Punching Bag',3999,'https://thumbs.dreamstime.com/b/png-punching-bag-against-transparent-background-fitness-gym-training-boxing-equipment-concepts-png-punching-bag-against-381609792.jpg')">Buy Now</button>
+          </div>
+
+        </div>
+
+        <div class="product-card">
+          <img src="https://tse3.mm.bing.net/th/id/OIP.WVwG-swzqDOXWtMYrA0BywHaHa?pid=Api&P=0&h=180" alt="Weightlift Belt">
+        
+          <h3>Weightlifting Belt</h3>
+          <p>₹500</p>
+
+           <div class="btn-group">
+          <button onclick="addToCart('Weightlifting Belt',500,'https://tse3.mm.bing.net/th/id/OIP.WVwG-swzqDOXWtMYrA0BywHaHa?pid=Api&P=0&h=180')">Add to Cart</button>
+         <button class="buy" onclick="buyNow('Weightlifting Belt',500,'https://tse3.mm.bing.net/th/id/OIP.WVwG-swzqDOXWtMYrA0BywHaHa?pid=Api&P=0&h=180')">Buy Now</button>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+ 
+
+  <script>
+
+function addToCart(name, price, img) {
+
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+  let found = cart.find(p => p.name === name);
+  if(found) found.qty++;
+  else cart.push({name, price, img, qty:1});
+
+  localStorage.setItem("cart", JSON.stringify(cart));
+  alert("Added to cart!");
+}
+
+function buyNow(name, price, img){
+  addToCart(name, price, img);
+  window.location.href = "{% url 'cart' %}";
+}
+</script>
+
+</body>
+</html>

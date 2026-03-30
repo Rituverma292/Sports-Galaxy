@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Men's Freedom Finds</title>
+
+<style>
+   
+body {
+  font-family: Arial, sans-serif;
+  background: #fff;
+  
+
+}
+
+ 
+
+    .products{
+  padding:20px 80px 60px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:25px;
+}
+
+.product-card{
+  background:white;
+  border-radius:18px;
+  padding:15px;
+  box-shadow:0 8px 20px rgba(0,0,0,0.06);
+  transition:0.3s;
+}
+
+.product-card:hover{
+  transform:translateY(-5px);
+}
+
+.product-card img{
+  width:100%;
+  height:180px;
+  object-fit:cover;
+  border-radius:14px;
+}
+
+.product-card h3{
+  font-size:15px;
+  margin:12px 0 6px;
+  color:#111827;
+}
+
+.price{
+  color:#ef4444;
+  font-weight:600;
+  margin-bottom:10px;
+}
+
+.btn-group{
+  display:flex;
+  gap:10px;
+}
+
+.btn-group button{
+  flex:1;
+  padding:9px;
+  border:none;
+  border-radius:8px;
+  font-size:13px;
+  cursor:pointer;
+}
+
+.cart-btn{
+  background:#111827;
+  color:white;
+}
+
+.cart-btn:hover{
+  background:#000;
+}
+
+.buy-btn{
+  background:#ef4444;
+  color:white;
+}
+
+.buy-btn:hover{
+  background:#dc2626;
+}
+
+/* ===== Responsive ===== */
+@media(max-width:768px){
+  .navbar, .products, .page-title{
+    padding-left:20px;
+    padding-right:20px;
+  }
+}
+
+    .page-title{
+  padding:40px 80px 10px;
+}
+
+.page-title h2{
+  font-size:28px;
+  color:#111827;
+}
+.btn-group .buy{
+  background:#e63946;
+  color:white;
+}
+.buy:hover{
+  background: #dc2626;
+}
+
+</style>
+
+</style>
+</head>
+
+<body>
+
+  {% include 'header.html' %}
+  
+
+  <div class="page-title">
+  <h2>Other Accessories</h2>
+</div>
+
+
+<div class="products">
+
+ 
+    <div class="product-card">
+  <img src="https://nwscdn.com/media/wysiwyg/2022/Adult-Thigh-Guard-Lifestyle02.jpg">
+  <h3>Thigh Guard</h3>
+  <div class="price">₹499</div>
+
+  <div class="btn-group">
+    <button class="cart-btn"onclick="addToCart('Thigh Guard',499,'https://nwscdn.com/media/wysiwyg/2022/Adult-Thigh-Guard-Lifestyle02.jpg')">Add to Cart</button>
+<button class="buy-btn" onclick="buyNow('Thigh Guard',499,'https://nwscdn.com/media/wysiwyg/2022/Adult-Thigh-Guard-Lifestyle02.jpg')">Buy Now </button>
+  </div>
+</div>
+
+    
+  
+  
+
+  <div class="product-card">
+    <img src="https://www.mrcrickethockey.com/wp-content/uploads/2019/03/Newbery-SPS-Wicket-Keeping-Pads-2019-scaled.jpg" alt="keeping pad">
+    <h3>Wicket keeping pad</h3>
+    <div class="price">₹899</div>
+    <div class="btn-group">
+    <button class="cart-btn" onclick="addToCart('Wicket keeping pad',899,'https://www.mrcrickethockey.com/wp-content/uploads/2019/03/Newbery-SPS-Wicket-Keeping-Pads-2019-scaled.jpg')">Add to Cart</button>
+    <button class="buy-btn"onclick="buyNow('Wicket keeping pad',899,'https://www.mrcrickethockey.com/wp-content/uploads/2019/03/Newbery-SPS-Wicket-Keeping-Pads-2019-scaled.jpg')">Buy Now</button>
+    </div>
+  </div>
+
+  <div class="product-card">
+    <img src="https://tse3.mm.bing.net/th/id/OIP.kZrFv3M7x549Tr96dbtruAHaGu?pid=Api&P=0&h=180" alt="Shin Guards">
+    <h3>Shin Guards</h3>
+    <div class="price">₹499</div>
+    <div class="btn-group">
+      <button class="cart-btn" onclick="addToCart('Shin Guards',499,'https://tse3.mm.bing.net/th/id/OIP.kZrFv3M7x549Tr96dbtruAHaGu?pid=Api&P=0&h=180')">Add to Cart</button>
+      <button class="buy-btn" onclick="buyNow('Shin Guards',499,'https://tse3.mm.bing.net/th/id/OIP.kZrFv3M7x549Tr96dbtruAHaGu?pid=Api&P=0&h=180')">Buy Now</button>
+    </div>
+  </div>
+
+  <div class="product-card">
+    <img src="https://m.media-amazon.com/images/I/713agBvUAhL._AC_SL1500_.jpg" alt="GoalKeeper Gloves">
+    <h3>GoalKeeper Gloves</h3>
+    <div class="price">₹299</div>
+    <div class="btn-group">
+      <button class="cart-btn" onclick="addToCart('GoalKeeper Gloves',299,'https://m.media-amazon.com/images/I/713agBvUAhL._AC_SL1500_.jpg')">Add to Cart</button>
+      <button class="buy-btn" onclick="buyNow('GoalKeeper Gloves',299,'https://m.media-amazon.com/images/I/713agBvUAhL._AC_SL1500_.jpg')">Buy Now</button>
+    </div>
+  </div>
+
+  <div class="product-card">
+    <img src="https://m.media-amazon.com/images/S/aplus-media-library-service-media/90260b7f-18bc-49ed-96ed-fea9439049e7.__CR0,0,1464,600_PT0_SX1464_V1___.jpg" alt="support">
+    <h3>Ankel Support</h3>
+    <div class="price">₹200</div>
+    <div class="btn-group">
+      <button class="cart-btn" onclick="addToCart('Ankel Support',200,'https://m.media-amazon.com/images/S/aplus-media-library-service-media/90260b7f-18bc-49ed-96ed-fea9439049e7.__CR0,0,1464,600_PT0_SX1464_V1___.jpg')">Add to Cart</button>
+      <button class="buy-btn" onclick="buyNow('Ankel Support',200,'https://m.media-amazon.com/images/S/aplus-media-library-service-media/90260b7f-18bc-49ed-96ed-fea9439049e7.__CR0,0,1464,600_PT0_SX1464_V1___.jpg')">Buy Now</button>
+    </div>
+  </div>
+
+
+   <div class="product-card">
+    <img src="https://m.media-amazon.com/images/I/81h6h09jnFL._AC_SL1500_.jpg" alt="socks">
+    <h3>Football Socks</h3>
+    <div class="price">₹120</div>
+    <div class="btn-group">
+      <button class="cart-btn" onclick="addToCart('Football Socks',120,'https://m.media-amazon.com/images/I/81h6h09jnFL._AC_SL1500_.jpg')">Add to Cart</button>
+      <button class="buy-btn" onclick="buyNow('Football Socks',120,'https://m.media-amazon.com/images/I/81h6h09jnFL._AC_SL1500_.jpg')">Buy Now</button>
+    </div>
+  </div>
+
+  
+  <div class="product-card">
+    <img src="https://img.freepik.com/premium-photo/agility-cones-bright-orange-made-from-flexible-pvc-material-designed-sports-training_807701-7122.jpg" alt="Training cones">
+    <h3>Training Cone</h3>
+    <div class="price">₹299</div>
+    <div class="btn-group">
+      <button class="cart-btn" onclick="addToCart('Training Cone',299,'https://img.freepik.com/premium-photo/agility-cones-bright-orange-made-from-flexible-pvc-material-designed-sports-training_807701-7122.jpg')">Add to Cart</button>
+      <button class="buy-btn" onclick="buyNow('Training Cone',299,'https://img.freepik.com/premium-photo/agility-cones-bright-orange-made-from-flexible-pvc-material-designed-sports-training_807701-7122.jpg')">Buy Now</button>
+    </div>
+  </div>
+
+   <div class="product-card">
+    <img src="https://thumbs.dreamstime.com/b/blue-ball-pump-illustration-vector-white-background-261381464.jpg" alt="Sunglasses">
+    <h3>Ball Pump</h3>
+    <div class="price">₹99</div>
+    <div class="btn-group">
+      <button class="cart-btn" onclick="addToCart('Ball Pump',99,'https://thumbs.dreamstime.com/b/blue-ball-pump-illustration-vector-white-background-261381464.jpg')">Add to Cart</button>
+      <button class="buy-btn" onclick="buyNow('Ball Pump',99,'https://thumbs.dreamstime.com/b/blue-ball-pump-illustration-vector-white-background-261381464.jpg')">Buy Now</button>
+    </div>
+  </div>
+
+   <div class="product-card">
+    <img src="https://m.media-amazon.com/images/I/61rRwBE2EZL._AC_SL1500_.jpg" alt="Racket Bag">
+    <h3>Racket Bag</h3>
+    <div class="price">₹100</div>
+    <div class="btn-group">
+      <button class="cart-btn" onclick="addToCart('Racket Bag',100,'https://m.media-amazon.com/images/I/61rRwBE2EZL._AC_SL1500_.jpg')">Add to Cart</button>
+      <button class="buy-btn" onclick="buyNow('Racket Bag',100,'https://m.media-amazon.com/images/I/61rRwBE2EZL._AC_SL1500_.jpg')">Buy Now</button>
+    </div>
+  </div>
+
+   <div class="product-card">
+    <img src="https://iconmelbourne-7267-static.myshopblocks.com/images/2020/05/contain/2048x2048/2b069e28db32902544e53e8ad5e78739.jpg" alt="Sunglasses">
+    <h3>Wrist Band</h3>
+    <div class="price">₹199</div>
+    <div class="btn-group">
+      <button class="cart-btn" onclick="addToCart('Wrist Band',199,'https://iconmelbourne-7267-static.myshopblocks.com/images/2020/05/contain/2048x2048/2b069e28db32902544e53e8ad5e78739.jpg')">Add to Cart</button>
+      <button class="buy-btn" onclick="buyNow('Wrist Band',199,'https://iconmelbourne-7267-static.myshopblocks.com/images/2020/05/contain/2048x2048/2b069e28db32902544e53e8ad5e78739.jpg')">Buy Now</button>
+    </div>
+  </div>
+
+ 
+
+</div>
+
+<script>
+  
+
+function addToCart(name, price, img){
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+  let existing = cart.find(item => item.name === name);
+
+  if(existing){
+    existing.qty += 1;
+  } else {
+    cart.push({
+      name: name,
+      price: price,
+      img: img,
+      qty: 1
+    });
+  }
+
+  localStorage.setItem("cart", JSON.stringify(cart));
+  alert(name + " added to cart!");
+}
+
+function buyNow(name, price, img){
+  addToCart(name, price, img);
+  window.location.href = "{% url 'cart' %}";
+}
+
+
+
+</script>
+
+
+</body>
+</html>

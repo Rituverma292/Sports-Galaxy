@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sports Galaxy | FAQs</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+
+<style>
+
+
+body {
+  background: linear-gradient(135deg, #0f172a, #020617);
+  color: #fff;
+}
+
+/* Header */
+.header {
+  padding: 60px 20px;
+  text-align: center;
+  background: linear-gradient(to right, #38bdf8, #2563eb);
+  color: white;
+}
+
+.header h1 {
+  font-size: 42px;
+  font-weight: 600;
+}
+
+.header p {
+  opacity: 0.9;
+  margin-top: 10px;
+}
+
+/* FAQ Section */
+.faq-section {
+  max-width: 1000px;
+  margin: -40px auto 60px;
+  padding: 20px;
+}
+
+.faq-box {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border-radius: 18px;
+  padding: 30px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+}
+
+.faq-box h2 {
+  text-align: center;
+  margin-bottom: 30px;
+  font-size: 28px;
+  color: #38bdf8;
+}
+
+/* FAQ Item */
+.faq-item {
+  background: rgba(255,255,255,0.06);
+  border-radius: 14px;
+  margin-bottom: 15px;
+  overflow: hidden;
+  transition: 0.3s;
+  border: 1px solid rgba(255,255,255,0.05);
+}
+
+.faq-item:hover {
+  transform: translateY(-2px);
+}
+
+/* Question */
+.faq-question {
+  padding: 18px 20px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 500;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.icon {
+  background: #38bdf8;
+  color: #000;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+/* Answer */
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease;
+}
+
+.faq-answer p {
+  padding: 0 20px 18px;
+  color: #d1d5db;
+  font-size: 14.5px;
+}
+
+/* Active */
+.faq-item.active .icon {
+  transform: rotate(45deg);
+  background: #22c55e;
+}
+
+/* Footer */
+.footer {
+  text-align: center;
+  padding: 20px;
+  background: #020617;
+  font-size: 14px;
+  color: #9ca3af;
+}
+
+/* Mobile */
+@media(max-width:600px){
+  .header h1 {
+    font-size: 30px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Header -->
+<div class="header">
+  <h1>Sports Galaxy <a href="{% url 'category' %}"><i class="fa-solid fa-angle-up fa-beat" style="color: #edf3f0;"></i></a></h1>
+  <p>Frequently Asked Questions</p>
+</div>
+
+<!-- FAQ -->
+<section class="faq-section">
+  <div class="faq-box">
+    <h2>Need Help?</h2>
+
+    <div class="faq-item">
+      <div class="faq-question">
+        What products are available on Sports Galaxy?
+        <div class="icon">+</div>
+      </div>
+      <div class="faq-answer">
+        <p>We offer premium sports accessories including cricket kits, football gear, gym equipment, badminton rackets, shoes, and fitness products.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">
+        Do you provide Cash on Delivery?
+        <div class="icon">+</div>
+      </div>
+      <div class="faq-answer">
+        <p>Yes, Cash on Delivery (COD) is available on selected pin codes across India.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">
+        How long does shipping take?
+        <div class="icon">+</div>
+      </div>
+      <div class="faq-answer">
+        <p>Orders are delivered within 3–7 business days depending on your location.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">
+        Can I return or exchange items?
+        <div class="icon">+</div>
+      </div>
+      <div class="faq-answer">
+        <p>Yes, returns or exchanges are accepted within 7 days for unused products in original packaging.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">
+        Are all products authentic?
+        <div class="icon">+</div>
+      </div>
+      <div class="faq-answer">
+        <p>Absolutely! We only sell 100% genuine and quality-tested sports products.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Footer -->
+<div class="footer">
+  © 2026 Sports Galaxy — Designed for Professional Experience
+</div>
+
+<script>
+const items = document.querySelectorAll(".faq-item");
+
+items.forEach(item => {
+  item.querySelector(".faq-question").addEventListener("click", () => {
+
+    items.forEach(i => {
+      if (i !== item) {
+        i.classList.remove("active");
+        i.querySelector(".faq-answer").style.maxHeight = null;
+      }
+    });
+
+    item.classList.toggle("active");
+    const answer = item.querySelector(".faq-answer");
+
+    if (answer.style.maxHeight) {
+      answer.style.maxHeight = null;
+    } else {
+      answer.style.maxHeight = answer.scrollHeight + "px";
+    }
+  });
+});
+</script>
+
+</body>
+</html>

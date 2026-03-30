@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>User Feedback</title>
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Times New Roman', Times, serif;
+}
+
+body{
+  background:#f4f6f9;
+}
+
+/* MAIN */
+.main{
+  margin-left:250px;
+  padding:30px;
+}
+
+/* TITLE */
+.title{
+  font-size:22px;
+  margin-bottom:20px;
+  color:#2c3e50;
+}
+
+/* TABLE CARD */
+.table-box{
+  background:#fff;
+  border-radius:12px;
+  box-shadow:0 4px 15px rgba(0,0,0,0.1);
+  overflow:hidden;
+}
+
+/* TABLE */
+table{
+  width:100%;
+  border-collapse:collapse;
+}
+
+/* HEADER */
+thead{
+  background:#2c3e50;
+  color:#fff;
+}
+
+th{
+  padding:12px;
+  text-align:center;
+}
+
+/* BODY */
+td{
+  padding:12px;
+  text-align:center;
+  border-bottom:1px solid #eee;
+}
+
+/* HOVER EFFECT */
+tbody tr:hover{
+  background:#f1f1f1;
+}
+
+/* RATING STYLE */
+.rating{
+  color:#f1c40f;
+  font-weight:bold;
+}
+</style>
+
+</head>
+
+<body>
+
+{% include 'sidebar.html' %}
+
+<div class="main">
+
+<h2 class="title"><i class="fa fa-comments"></i> User Feedback</h2>
+
+<div class="table-box">
+
+<table>
+
+<thead>
+<tr>
+<th>ID</th>
+<th>Comment</th>
+<th>Rating</th>
+</tr>
+</thead>
+
+<tbody>
+{% for f in feedbacks %}
+<tr>
+
+<td>{{f.feedback_id}}</td>
+
+<td>{{f.comment}}</td>
+
+<td class="rating">
+  ⭐ {{f.rating}} / 5
+</td>
+
+</tr>
+{% endfor %}
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</body>
+</html>

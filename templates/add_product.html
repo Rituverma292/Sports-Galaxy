@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Add Product</title>
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+  background:#f4f6f9;
+
+  align-items:center;
+  height:100vh;
+}
+/* CONTAINER */
+.container{
+  max-width:1100px;
+  margin:40px auto;
+  padding:20px;
+}
+
+/* FORM BOX */
+.form-box{
+  background:#fff;
+  padding:30px;
+  width:420px;
+  border-radius:12px;
+  box-shadow:0 5px 20px rgba(0,0,0,0.1);
+}
+
+.form-box h2{
+  text-align:center;
+  margin-bottom:20px;
+  color:#2c3e50;
+}
+
+/* LABEL */
+label{
+  font-size:14px;
+  font-weight:600;
+  color:#2c3e50;
+  margin-bottom:5px;
+  display:block;
+}
+
+/* INPUT GROUP */
+.input-group{
+  position:relative;
+  margin-bottom:15px;
+}
+
+.input-group i{
+  position:absolute;
+  left:12px;
+  top:38px;
+  color:#888;
+}
+
+/* INPUT + SELECT */
+.input-group input,
+.input-group select{
+  width:100%;
+  padding:12px 12px 12px 35px;
+  border:1px solid #ccc;
+  border-radius:8px;
+  outline:none;
+  transition:0.3s;
+  appearance:none;
+}
+
+/* FOCUS EFFECT */
+.input-group input:focus,
+.input-group select:focus{
+  border-color:#3498db;
+  box-shadow:0 0 5px rgba(52,152,219,0.2);
+}
+
+/* BUTTON */
+button{
+  width:100%;
+  padding:12px;
+  background:#3498db;
+  border:none;
+  color:#fff;
+  font-size:16px;
+  border-radius:8px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+button:hover{
+  background:#2980b9;
+}
+</style>
+
+</head>
+
+<body>
+{% include 'asidebar.html' %}
+<div class="container">
+<div class="form-box">
+  <h2><i class="fa fa-box"></i> Add Product</h2>
+
+  <form method="POST">
+    {% csrf_token %}
+
+    <!-- NAME -->
+    <div class="input-group">
+      <label>Product Name</label>
+      <i class="fa fa-tag"></i>
+      <input type="text" name="name" placeholder="Enter product name" required>
+    </div>
+
+    <!-- PRICE -->
+    <div class="input-group">
+      <label>Price</label>
+      <i class="fa fa-rupee-sign"></i>
+      <input type="number" name="price" placeholder="Enter price" required>
+    </div>
+
+    <!-- CATEGORY -->
+    <div class="input-group">
+      <label>Category</label>
+      <i class="fa fa-list"></i>
+<select name="category" required>
+    <option value="">Select Category</option>
+    <option value="Fitness Equipment">Fitness Equipment</option>
+    <option value="Other Accessories">Other Accessories</option>
+    <option value="Cricket">Cricket</option>
+    <option value="Cycling">Cycling</option>
+    <option value="Wear">Wear</option>
+    <option value="Badminton">Badminton</option>
+</select>
+    </div>
+
+    <!-- STOCK -->
+    <div class="input-group">
+      <label>Stock</label>
+      <i class="fa fa-layer-group"></i>
+      <input type="number" name="stock" placeholder="Enter stock quantity" required>
+    </div>
+
+    <button type="submit">Add Product</button>
+
+  </form>
+</div>
+</div>
+</body>
+</html>

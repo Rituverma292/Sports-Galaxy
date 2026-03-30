@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+    *{
+     
+      box-sizing: border-box;
+      font-family: 'Montserrat', sans-serif;
+    }
+    body {
+    background:#2c3e50;
+    align-items: center;       /* vertical center */
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+}
+.login-wrapper{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+
+}
+
+.login-container {
+    background: white;
+    padding: 40px;
+    width: 350px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    text-align: center;
+    animation: fadeIn 0.6s ease-in-out;
+}
+
+        .login-container h2 {
+           
+            margin-bottom: 25px;
+            color: #333;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            border-color: #2c5364;
+            box-shadow: 0 0 5px rgba(44,83,100,0.3);
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 15px;
+            border: none;
+            border-radius: 6px;
+            background: #2c5364;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #203a43;
+        }
+
+        .register-link {
+            display: block;
+            margin-top: 18px;
+            font-size: 14px;
+            color: #555;
+            text-decoration: none;
+        }
+
+        .register-link:hover {
+            color: #2c5364;
+        }
+
+        .error {
+            color: red;
+            font-size: 13px;
+            margin-top: 8px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+
+<body>
+    {% include 'header.html' %}
+<div class="login-wrapper">
+<div class="login-container">
+    <h2>Login</h2>
+
+    <form method="POST" onsubmit="return validateForm()">
+        {% csrf_token %}
+
+        <input type="text" id="username" name="username" placeholder="Username" required oninput="this.value= this.value.replace(/[^A-Za-z]/g,'')">
+        <input type="password" id="password" name="password" placeholder="Password" required maxlength="10">
+
+       <a href="{% url 'dashboard' %}"><button type="submit">Login</button></a> 
+        <button type="reset">Reset</button>
+
+        <div id="error-msg" class="error"></div>
+    </form>
+
+    <a href="{% url 'register' %}" class="register-link">Create Account</a>
+</div>
+</div>
+
+<script>
+    function validateForm() {
+        let username = document.getElementById("username").value.trim();
+        let password = document.getElementById("password").value.trim();
+        let errorMsg = document.getElementById("error-msg");
+
+        if (username.length < 3) {
+            errorMsg.innerText = "Username must be at least 3 characters.";
+            return false;
+        }
+
+        if (password.length < 5) {
+            errorMsg.innerText = "Password must be at least 5 characters.";
+            return false;
+        }
+
+        errorMsg.innerText = "";
+        return true;
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,425 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sports Accessories Store</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" rel="stylesheet">
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+
+  <style>
+   
+
+  body {
+      background: #f5f7fa;
+      color: #222;
+  }
+
+    
+  #slider{
+          border-radius: 20px;
+          width:90%;
+          height:500px;
+  }
+           
+            #next{
+                width: 50px;
+                height: 50px;
+                position: relative;
+                left: 700px;
+                top: 10px;
+                font-size: 30px;
+                transform: translate(1100%,-650%);
+                background-color: rgba(241, 236, 236, 0.3);
+                border-radius: 200px;
+                border:2px solid black;
+            }
+
+             #prev{
+                width: 50px;
+                height: 50px;
+                position: relative;
+                left: 700px;
+                top: 20px;
+                font-size: 30px;
+                transform: translate(-1080% , -660%);
+                background-color: rgba(240, 235, 235, 0.3);
+                border-radius: 200px;
+                border:2px solid black;
+            }
+          .container{
+            margin:20px;
+          }
+
+          /* PRODUCTS SECTION */
+
+
+.products-section{
+max-width:1200px;
+margin:50px auto;
+text-align:center;
+}
+
+.section-title{
+font-size:28px;
+margin-bottom:30px;
+}
+
+.products-container{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:25px;
+}
+
+.product-card{
+background:white;
+padding:15px;
+border-radius:10px;
+box-shadow:0 4px 10px rgba(0,0,0,0.1);
+transition:0.3s;
+}
+
+.product-card:hover{
+transform:translateY(-5px);
+}
+
+.product-card img{
+width:100%;
+height:180px;
+object-fit:cover;
+border-radius:8px;
+}
+
+.product-card h3{
+margin:10px 0;
+}
+
+.btn-group{
+  display:flex;
+  gap:10px;
+  margin-top:10px;
+}
+
+.btn-group button{
+  flex:1;
+  padding:8px;
+  border:none;
+  border-radius:6px;
+  cursor:pointer;
+  background:#222;
+  color:white;
+}
+
+.btn-group .buy{
+  background:#e63946;
+}
+
+          
+  /* ===== FOOTER ===== */
+  .footer {
+    background:rgb(102, 102, 244);
+    color:black;
+    padding: 40px 20px 10px;
+  }
+
+  .footer-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: auto;
+  }
+
+  .footer h2 {
+    color:white;
+    margin-bottom: 15px;
+  }
+
+  .footer p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #ccc;
+  }
+
+  .footer ul {
+    list-style: none;
+  }
+
+  .footer ul li {
+    margin: 8px 0;
+  }
+
+  .footer ul li a {
+    text-decoration: none;
+    color: #ccc;
+    transition: 0.3s;
+  }
+
+  .footer ul li a:hover {
+    color: #ff9800;
+  }
+
+  .social-icons a {
+    display: inline-block;
+    margin-right: 10px;
+    
+    color: #000;
+    padding: 8px 12px;
+    border-radius: 50%;
+    text-decoration: none;
+    font-weight: bold;
+  }
+
+  .footer-bottom {
+    text-align: center;
+    margin-top: 30px;
+    border-top: 1px solid #333;
+    padding-top: 15px;
+    font-size: 14px;
+    color: #aaa;
+  }
+</style>
+
+
+
+
+</head>
+<body>
+
+  {% include 'header.html' %}
+   
+      <div class="container" align="center">
+            <img id="slider" src="https://fitinc.in/cdn/shop/articles/BANNER-2.jpg?v=1680179126">
+        </div>
+
+        <button id="prev" onclick="prevImage()"> &lt;</button>
+        <button id="next" onclick="nextImage()"> &gt;</button>
+
+        <!-- Featured Products Section -->
+
+<section class="products-section">
+
+<h2 class="section-title">Featured Sports Products</h2>
+
+<div class="products-container">
+  <!-- Product 1 -->
+           <div class="product-card">
+            <img src="https://www.gosportsart.com/wp-content/uploads/2019/04/1-SA_18-Verde-Treadmills-075-edit.jpg">
+            <h3>Treadmill Machine</h3>
+            <p>₹17,999</p>
+            <div class="btn-group">
+          <button onclick="addToCart('Treadmill Machine',17999,'https://www.gosportsart.com/wp-content/uploads/2019/04/1-SA_18-Verde-Treadmills-075-edit.jpg')">Add to Cart</button>
+         <button class="buy" onclick="buyNow('Treadmill Machine',17999,'https://www.gosportsart.com/wp-content/uploads/2019/04/1-SA_18-Verde-Treadmills-075-edit.jpg')">Buy Now</button>
+          </div>
+        </div>
+
+<!-- Product 2 -->
+      <div class="product-card">
+                <img src="https://i5.walmartimages.com/seo/Franklin-Sports-MLB-Freeflex-Baseball-Batting-Gloves-Gray-Black-Youth-X-Small-Pair_46d42407-b56e-4f24-9f63-d44400d9ee02.4813def303173b5a7e9ac7476fe371d5.jpeg">
+                <h3>Batting Gloves</h3>
+                <p>₹299</p>
+                <div class="btn-group">
+                <button  onclick="addToCart('Batting Gloves',299,'https://i5.walmartimages.com/seo/Franklin-Sports-MLB-Freeflex-Baseball-Batting-Gloves-Gray-Black-Youth-X-Small-Pair_46d42407-b56e-4f24-9f63-d44400d9ee02.4813def303173b5a7e9ac7476fe371d5.jpeg')">Add to Cart</button>
+                <button class="buy"  onclick="buyNow('Batting Gloves',299,'https://i5.walmartimages.com/seo/Franklin-Sports-MLB-Freeflex-Baseball-Batting-Gloves-Gray-Black-Youth-X-Small-Pair_46d42407-b56e-4f24-9f63-d44400d9ee02.4813def303173b5a7e9ac7476fe371d5.jpeg')">Buy Now</button>
+                </div>
+            </div>
+
+<!-- Product 3 -->
+ <div class="product-card">
+    <img src="https://www.mrcrickethockey.com/wp-content/uploads/2019/03/Newbery-SPS-Wicket-Keeping-Pads-2019-scaled.jpg" alt="keeping pad">
+    <h3>Wicket keeping pad</h3>
+    <p>₹899</p>
+    <div class="btn-group">
+    <button onclick="addToCart('Wicket keeping pad',899,'https://www.mrcrickethockey.com/wp-content/uploads/2019/03/Newbery-SPS-Wicket-Keeping-Pads-2019-scaled.jpg')">Add to Cart</button>
+    <button class="buy" onclick="buyNow('Wicket keeping pad',899,'https://www.mrcrickethockey.com/wp-content/uploads/2019/03/Newbery-SPS-Wicket-Keeping-Pads-2019-scaled.jpg')">Buy Now</button>
+    </div>
+  </div>
+
+<!-- Product 4 -->
+    <div class="product-card">
+      <img src="https://cdn.sweatband.com/yonex_power_cushion_65_z_mens_badminton_shoes_yonex_power_cushion_65_z_mens_badminton_shoes_2000x2000.jpg">
+      <h3>Yonex Shoes </h3>
+      <p>₹2,599</p>
+       <div class="btn-group">
+          <button onclick="addToCart('Yonex Badminton Shoes',2599,'https://cdn.sweatband.com/yonex_power_cushion_65_z_mens_badminton_shoes_yonex_power_cushion_65_z_mens_badminton_shoes_2000x2000.jpg')">Add to Cart</button>
+         <button class="buy" onclick="buyNow('Yonex Badminton Shoes',2599,'https://cdn.sweatband.com/yonex_power_cushion_65_z_mens_badminton_shoes_yonex_power_cushion_65_z_mens_badminton_shoes_2000x2000.jpg')">Buy Now</button>
+          </div>
+
+    </div>
+
+<!-- Product 5 -->
+<div class="product-card">
+    <img src="https://resourceboy.com/wp-content/uploads/2023/12/5-mockups-of-sport-bottle-in-different-sights-1.jpg" alt="Bottle">
+    <h3>Sports Water Bottle</h3>
+    <p>₹299</p>
+    <div class="btn-group">
+      <button class="cart-btn" onclick="addToCart('Water Bottle',299,'https://resourceboy.com/wp-content/uploads/2023/12/5-mockups-of-sport-bottle-in-different-sights-1.jpg')">Add to Cart</button>
+      <button class="buy" onclick="buyNow('Water Bottle',299,'https://resourceboy.com/wp-content/uploads/2023/12/5-mockups-of-sport-bottle-in-different-sights-1.jpg')">Buy Now</button>
+    </div>
+  </div>
+
+    
+
+</div>
+
+</section>
+
+<script>
+const images=["https://img.olympics.com/images/image/private/t_s_pog_staticContent_hero_xl_2x/f_auto/primary/appdnx7p8kng3vw1j17e",
+         "https://thumbs.dreamstime.com/b/sports-equipment-assorted-including-basketball-soccer-ball-tennis-ball-baseball-tennis-racket-football-birdie-badminton-racket-43938756.jpg",
+         "https://t4.ftcdn.net/jpg/05/53/86/01/360_F_553860129_ijFLSAeTvZ8Qpk8z4h9B9bzBKxWjrvUZ.jpg",
+         "https://cricketerpoint.com/cdn/shop/collections/Cricket_Accessories_cf9dec0e-fba6-4fd7-beae-9c8ac9fdb7ba.jpg?v=1740206206",
+         "https://meditofoundation.org/media/pages/blog/physical-fitness-the-all-in-one-cure/3b7e1802e2-1718557078/jonathan-borba-lrqptqs7nqq-unsplash.jpg",
+         "https://www.outsideonline.com/wp-content/uploads/2020/04/23/bike-road-learn_h.jpg",
+         "https://www.euroschoolindia.com/blogs/wp-content/uploads/2023/08/how-to-play-badminton.jpg",
+        ];
+
+        let index=0;
+
+        function nextImage()
+        {
+            index++;
+            if(index >= images.length)
+        {
+            index=0;
+        }
+
+        document.getElementById("slider").src=images[index];
+        }
+
+
+
+        function prevImage()
+        {
+            index--;
+            if(index <=0)
+        {
+            index=images.length-1;
+
+
+        }
+
+        document.getElementById("slider").src=images[index];
+        }
+        
+        setInterval(function()
+        {
+            nextImage();
+        },3000);
+
+        function addToCart(name,price,img){
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+let existing = cart.find(item => item.name === name);
+
+if(existing){
+existing.qty += 1;
+}else{
+cart.push({
+name:name,
+price:price,
+img:img,
+qty:1
+});
+}
+
+localStorage.setItem("cart",JSON.stringify(cart));
+
+alert("Item Added To Cart");
+
+}
+
+function addToCart(name, price) {
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    let existing = cart.find(item => item.name === name);
+
+    if (existing) {
+        existing.qty += 1;
+    } else {
+        cart.push({ name: name, price: price, qty: 1 });
+    }
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+    updateCartCount();
+    alert("Product added to cart");
+}
+
+function buyNow(name, price, img){
+  addToCart(name, price, img);
+  window.location.href = "{% url 'cart' %}";
+}
+
+    
+        
+</script>
+
+  <footer class="footer">
+  <div class="footer-container">
+
+    <!-- About -->
+    <div>
+      <h2>Sports Galaxy</h2>
+      <p>
+        Sports Galaxy is your one-stop online store for premium sports accessories.
+        From gym equipment to cricket kits, football gear, shoes and fitness products – 
+        we deliver quality products at affordable prices.
+      </p>
+    </div>
+
+    <!-- Quick Links -->
+    <div>
+      <h2>Quick Links</h2>
+      <ul>
+        <li><a href="{% url 'home' %}">Home</a></li>
+        <li><a href="{% url 'category' %}">Category</a></li>
+        <li><a href="{% url 'about' %}">About Us</a></li>
+        <li><a href="{% url 'contact' %}">Contact</a></li>
+        <li><a href="{% url 'login' %}">Login / Signup</a></li>
+      </ul>
+    </div>
+
+    <!-- Categories -->
+    <div>
+      <h2>Categories</h2>
+      <ul>
+        <li><a href="{% url 'cricket' %}">Cricket Accessories</a></li>
+        <li><a href="{% url 'other' %}">Others Accessories</a></li>
+        <li><a href="{% url 'Fitness' %}">Gym Equipment</a></li>
+        <li><a href="{% url 'wear_categories' %}">Sports wear</a></li>
+        
+      </ul>
+    </div>
+
+    <!-- Contact -->
+    <div>
+      <h2>Contact Us</h2>
+      <p>📍 India</p>
+      <p>📞 +91 9876543210</p>
+      <p>📧 sportsgalaxy@email.com</p>
+
+      <div class="social-icons">
+        <a href="https://web.whatsapp.com/"><i class="fa-brands fa-whatsapp" style="color: #63E6BE;"></i></a>
+        <a href="https://www.instagram.com/"><i class="fa-brands fa-instagram" style="color: #fb0e0e;"></i></a>
+        <a href="https://x.com/"><i class="fa-brands fa-twitter" style="color: #74C0FC;"></i></a>
+        <a href="https://www.google.com/aclk?sa=L&ai=DChsSEwjGm7zJ3JqSAxX-pWYCHTJCEyYYACICCAEQABoCc20&ae=2&co=1&ase=2&gclid=CjwKCAiA7LzLBhAgEiwAjMWzCGFWgU8MKIT3F3TmwJDT8SUvAXy_LjFUJGB1rDkL-f9SwAL5DEvjDhoCsCkQAvD_BwE&cid=CAASuwHkaApN4qaiXzx8pjAW3hRQ0afs6b1e2_FekZp53_PlwK5Uap-hLQnWC_Vg5w9V5IqxoJH4OX34VHmN-V1hXQpJqzLvpux8LTfDzJKttm1WCnjTHC1mHOu-Mdn3UStSoJdGtqGhv2ZcyfAt5nHUep78B9WmQmUocEhafSrD3ox3fx_g3etcmLxo6FW29bX1_6Xka3YqpQ3g56LZw1BhnTMEiR1gme57mY3w8peUAG9Rekqpbr6LQV_EpvIT&cce=2&category=acrcp_v1_71&sig=AOD64_0nupwpTVWDQHBRt84iTxUiufebwQ&q&nis=4&adurl&ved=2ahUKEwjEnLbJ3JqSAxVhxTgGHdOYDskQ0Qx6BAgNEAE"><i class="fa-brands fa-square-linkedin" style="color: #74C0FC;"></i></a>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    © 2026 Sports Galaxy | All Rights Reserved
+  </div>
+</footer>
+
+
+  
+
+</body>
+</html>

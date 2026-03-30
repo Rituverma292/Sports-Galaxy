@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>All Products</title>
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+<style>
+*{
+  margin: 0px;
+  padding:0px;
+  box-sizing:border-box;
+  font-family:'Times New Roman', Times, serif;
+}
+
+body{
+    
+
+  background:#f4f6f9;
+}
+
+.main{
+  margin-left:50px;
+  padding:30px;
+}
+
+/* TITLE */
+.title{
+  text-align:center;
+  margin:30px 0;
+  color:#2c3e50;
+}
+
+/* GRID */
+.products{
+  max-width:1100px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:20px;
+  padding:20px;
+
+  margin-left:250px; /* sidebar width */
+
+}
+
+/* CARD */
+.card{
+  background:#fff;
+  border-radius:10px;
+  padding:15px;
+  box-shadow:0 2px 10px rgba(0,0,0,0.1);
+  transition:0.3s;
+}
+
+.card:hover{
+  transform:translateY(-5px);
+}
+
+/* NAME */
+.card h3{
+  font-size:17px;
+  margin-bottom:8px;
+  color:#2c3e50;
+}
+
+/* PRICE */
+.price{
+  font-weight:bold;
+  color:#27ae60;
+  margin-bottom:6px;
+}
+
+/* CATEGORY */
+.category{
+  font-size:13px;
+  color:#777;
+  margin-bottom:5px;
+}
+
+/* STOCK */
+.stock{
+  font-size:13px;
+  margin-bottom:10px;
+}
+
+/* STOCK COLORS */
+.in{
+  color:#27ae60;
+}
+.out{
+  color:#e74c3c;
+}
+
+/* BUTTON */
+.btn{
+  width:100%;
+  padding:8px;
+  border:none;
+  border-radius:6px;
+  background:#3498db;
+  color:#fff;
+  cursor:pointer;
+  font-size:14px;
+}
+
+.btn:hover{
+  background:#2980b9;
+}
+</style>
+
+</head>
+
+<body>
+
+{% include 'sidebar.html' %}
+<div class="main">
+<h2 class="title"><i class="fa fa-box"></i> All Products</h2>
+<div></div>
+<div class="products">
+
+{% for p in products %}
+<div class="card">
+
+  <h3>{{p.product_name}}</h3>
+
+  <p class="price">₹{{p.price}}</p>
+
+  <p class="category">{{p.category}}</p>
+
+  <p class="stock">
+    {% if p.stock > 0 %}
+      <span class="in">In Stock ({{p.stock}})</span>
+    {% else %}
+      <span class="out">Out of Stock</span>
+    {% endif %}
+  </p>
+<a href="{% url 'category' %}"><button class="btn" type="submit">View Items</button></a>
+
+</div>
+{% endfor %}
+
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manage Orders</title>
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Times New Roman', Times, serif;
+}
+
+body{
+  background:#eef2f7;
+}
+
+.main{
+  margin-left:250px;
+  width:calc(100% - 250px);
+  padding:30px;
+}
+
+.header{
+  margin-bottom:20px;
+}
+
+.header h2{
+  color:#2c3e50;
+}
+
+.table-box{
+  background:#fff;
+  border-radius:12px;
+  box-shadow:0 4px 15px rgba(0,0,0,0.1);
+  overflow:hidden;
+}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+}
+
+thead{
+  background:#2c3e50;
+  color:#fff;
+}
+
+th,td{
+  padding:12px;
+  text-align:center;
+}
+
+tbody tr{
+  border-bottom:1px solid #eee;
+}
+
+tbody tr:hover{
+  background:#f5f5f5;
+}
+
+.status{
+  padding:6px 12px;
+  border-radius:20px;
+  font-size:13px;
+  font-weight:600;
+}
+
+.placed{
+  background:#dbeafe;
+  color:#1d4ed8;
+}
+
+.packed{
+  background:#fef3c7;
+  color:#b45309;
+}
+
+.shipped{
+  background:#ede9fe;
+  color:#6d28d9;
+}
+
+.delivered{
+  background:#d1fae5;
+  color:#065f46;
+}
+
+.cancelled{
+  background:#fee2e2;
+  color:#991b1b;
+}
+
+select{
+  padding:8px 10px;
+  border:1px solid #ccc;
+  border-radius:8px;
+}
+
+.update-btn{
+  padding:8px 14px;
+  border:none;
+  background:#3498db;
+  color:#fff;
+  border-radius:8px;
+  cursor:pointer;
+}
+
+.update-btn:hover{
+  background:#2980b9;
+}
+</style>
+</head>
+
+<body>
+
+{% include 'asidebar.html' %}
+
+<div class="main">
+
+  <div class="header">
+    <h2><i class="fa fa-shopping-cart"></i> Manage Orders</h2>
+  </div>
+
+  <div class="table-box">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Product</th>
+          <th>Date</th>
+          <th>Total</th>
+          <th>User ID</th>
+          <th>Current Status</th>
+          <th>Update Status</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        {% for o in orders %}
+        <tr>
+          <td>{{ o.id }}</td>
+          <td>{{ o.product_name }}</td>
+          <td>{{ o.date }}</td>
+          <td>₹{{ o.total_amount }}</td>
+          <td>{{ o.user_id }}</td>
+
+          <td>
+            {% if o.status == "Placed" %}
+              <span class="status placed">Placed</span>
+            {% elif o.status == "Packed" %}
+              <span class="status packed">Packed</span>
+            {% elif o.status == "Shipped" %}
+              <span class="status shipped">Shipped</span>
+            {% elif o.status == "Delivered" %}
+              <span class="status delivered">Delivered</span>
+            {% else %}
+              <span class="status cancelled">Cancelled</span>
+            {% endif %}
+          </td>
+
+          <td>
+            <form method="POST" action="{% url 'update_order_status' o.id %}">
+              {% csrf_token %}
+              <select name="status" required>
+                <option value="">Select</option>
+                <option value="Placed">Placed</option>
+                <option value="Packed">Packed</option>
+                <option value="Shipped">Shipped</option>
+                <option value="Delivered">Delivered</option>
+                <option value="Cancelled">Cancelled</option>
+              </select>
+              <button type="submit" class="update-btn">Update</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+
+    </table>
+  </div>
+
+</div>
+
+</body>
+</html>

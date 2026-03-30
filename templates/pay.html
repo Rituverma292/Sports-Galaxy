@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SportsGalaxy | Checkout</title>
+
+<style>
+body{
+background:#f4f6f9;
+font-family:Arial, sans-serif;
+margin:0;
+padding:0;
+}
+
+.container{
+max-width:1100px;
+margin:40px auto;
+display:grid;
+grid-template-columns:2fr 1fr;
+gap:30px;
+}
+
+.box{
+background:white;
+padding:25px;
+border-radius:8px;
+box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+input, textarea{
+width:100%;
+padding:12px;
+margin-top:10px;
+border:1px solid #ddd;
+border-radius:5px;
+}
+
+textarea{
+height:80px;
+resize:none;
+}
+
+.product{
+display:flex;
+justify-content:space-between;
+margin:10px 0;
+}
+
+.total{
+border-top:1px solid #ddd;
+margin-top:10px;
+padding-top:10px;
+font-size:18px;
+font-weight:bold;
+}
+
+button{
+width:100%;
+padding:14px;
+margin-top:20px;
+background:#e63946;
+border:none;
+color:white;
+font-size:16px;
+border-radius:6px;
+cursor:pointer;
+}
+
+button:hover{
+background:#d62839;
+}
+
+.popup-overlay{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.5);
+z-index:9999;
+justify-content:center;
+align-items:center;
+}
+
+.popup-box{
+background:white;
+padding:30px 25px;
+border-radius:12px;
+text-align:center;
+width:320px;
+box-shadow:0 10px 25px rgba(0,0,0,0.2);
+animation:pop .3s ease;
+}
+
+.popup-box h2{
+margin:0 0 10px;
+color:#16a34a;
+}
+
+.popup-box p{
+margin:0;
+color:#333;
+font-size:15px;
+}
+
+@keyframes pop{
+from{
+transform:scale(0.8);
+opacity:0;
+}
+to{
+transform:scale(1);
+opacity:1;
+}
+}
+</style>
+</head>
+
+<body>
+
+<form method="POST" action="{% url 'place_order' %}" onsubmit="return validateAndSubmitOrder()">
+{% csrf_token %}
+
+<div class="container">
+
+<div class="box">
+<h3>Delivery Address</h3>
+
+<input type="text" id="name" name="name" placeholder="Full Name" required oninput="this.value=this.value.replace(/[^A-Za-z ]/g,'')">
+<input type="text" id="phone" name="phone" placeholder="Phone Number" required maxlength="10" oninput="this.value=this.value.replace(/[^0-9]/g,'')">
+<input type="text" id="city" name="city" placeholder="City" required oninput="this.value=this.value.replace(/[^A-Za-z ]/g,'')">
+<input type="text" id="pincode" name="pincode" placeholder="Pincode" required maxlength="10" oninput="this.value=this.value.replace(/[^0-9]/g,'')">
+<textarea id="address" name="address" placeholder="Full Address" required></textarea>
+
+<input type="hidden" id="totalInput" name="total">
+<input type="hidden" id="cartData" name="cart_data">
+
+</div>
+
+<div class="box">
+<h3>Order Summary</h3>
+
+<div id="cartItems"></div>
+
+<div class="product">
+<span><b>Items Total</b></span>
+<span>₹<span id="itemsTotal">0</span></span>
+</div>
+
+<div class="product">
+<span><b>Shipping</b></span>
+<span>₹<span id="shipping">0</span></span>
+</div>
+
+<div class="total">
+Total: ₹<span id="total">0</span>
+</div>
+
+<button type="submit">Place Order (COD)</button>
+
+</div>
+
+</div>
+</form>
+
+<div class="popup-overlay" id="successPopup">
+    <div class="popup-box">
+        <h2>✅ Order Placed</h2>
+        <p>Your order has been placed successfully.</p>
+    </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function(){
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    let itemsTotal = 0;
+    let shipping = 0;
+    let itemsHTML = "";
+
+    if(cart.length === 0){
+        document.getElementById("cartItems").innerHTML = "<p>Your cart is empty</p>";
+        document.getElementById("itemsTotal").innerText = "0";
+        document.getElementById("shipping").innerText = "0";
+        document.getElementById("total").innerText = "0";
+        document.getElementById("totalInput").value = "0";
+        document.getElementById("cartData").value = JSON.stringify(cart);
+        return;
+    }
+
+    cart.forEach(item => {
+        let qty = item.qty || 1;
+        let totalPrice = item.price * qty;
+
+        itemsHTML += `
+        <div class="product">
+            <span>${item.name} (x${qty})</span>
+            <span>₹${totalPrice}</span>
+        </div>
+        `;
+
+        itemsTotal += totalPrice;
+    });
+
+    shipping = 100;
+    let finalTotal = itemsTotal + shipping;
+
+    document.getElementById("cartItems").innerHTML = itemsHTML;
+    document.getElementById("itemsTotal").innerText = itemsTotal;
+    document.getElementById("shipping").innerText = shipping;
+    document.getElementById("total").innerText = finalTotal;
+    document.getElementById("totalInput").value = finalTotal;
+    document.getElementById("cartData").value = JSON.stringify(cart);
+});
+
+function validateAndSubmitOrder(){
+    let name = document.getElementById("name").value.trim();
+    let phone = document.getElementById("phone").value.trim();
+    let city = document.getElementById("city").value.trim();
+    let pincode = document.getElementById("pincode").value.trim();
+    let address = document.getElementById("address").value.trim();
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    if(name === "" || phone === "" || city === "" || pincode === "" || address === ""){
+        alert("Please fill delivery address first");
+        return false;
+    }
+
+    if(cart.length === 0){
+        alert("Your cart is empty!");
+        return false;
+    }
+
+    document.getElementById("cartData").value = JSON.stringify(cart);
+    return true;
+}
+</script>
+
+</body>
+</html>

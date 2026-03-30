@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Users</title>
+<style>
+
+/* CONTAINER */
+.container{
+  max-width:1100px;
+  margin:40px auto;
+  padding:20px;
+}
+
+/* HEADER */
+.header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:20px;
+  margin: 20px;
+}
+
+.header h2{
+  color:#2c3e50;
+}
+
+table{
+  width:1200px;
+  margin: 20px;
+  border-collapse:collapse;
+  background:#fff;
+  border-radius:10px;
+  overflow:hidden;
+  box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+th,td{
+    border:1px solid #ddd;
+    padding:10px;
+    text-align:center;
+}
+th{
+    background:#2c3e50;
+    color:#fff;
+}
+</style>
+</head>
+<body>
+    {% include 'asidebar.html' %}
+
+<div class="container">
+    <div class="header">
+    <h2><i class="fa fa-box"></i> Manage Users</h2>
+        </div>
+
+<table>
+<tr>
+<th>ID</th>
+<th>Name</th>
+<th>Email</th>
+</tr>
+
+{% for u in users %}
+<tr>
+<td>{{u.id}}</td>
+<td>{{u.username}}</td>
+<td>{{u.email}}</td>
+</tr>
+{% endfor %}
+
+</table>
+</div>
+
+</body>
+</html>

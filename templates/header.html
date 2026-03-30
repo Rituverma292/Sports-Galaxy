@@ -1,0 +1,252 @@
+{% load static %}
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Times New Roman', Times, serif;
+}
+
+/* HEADER */
+
+header{
+background:#0f172a;
+position:sticky;
+top:0;
+z-index:1000;
+box-shadow:0 4px 10px rgba(0,0,0,0.2);
+}
+
+/* NAVBAR */
+
+.navbar{
+max-width:1200px;
+margin:auto;
+padding:12px 20px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+}
+
+/* LOGO */
+
+.logo{
+display:flex;
+align-items:center;
+gap:10px;
+font-size:24px;
+font-weight:bold;
+color:#38bdf8;
+}
+
+.logo img{
+width:40px;
+height:40px;
+border-radius:50%;
+}
+
+
+
+
+
+/* NAV LINKS */
+
+.nav-links{
+list-style:none;
+display:flex;
+gap:25px;
+align-items:center;
+}
+
+.nav-links a{
+text-decoration:none;
+color:#e2e8f0;
+font-size:15px;
+font-weight:500;
+position:relative;
+transition:0.3s;
+}
+
+.nav-links a:hover{
+color:#38bdf8;
+}
+
+.nav-links a::after{
+content:"";
+position:absolute;
+left:0;
+bottom:-5px;
+width:0;
+height:2px;
+background:#38bdf8;
+transition:0.3s;
+}
+
+.nav-links a:hover::after{
+width:100%;
+}
+
+/* CART COUNT */
+
+.cart-count{
+background:#ff6b00;
+color:white;
+font-size:12px;
+padding:2px 6px;
+border-radius:50%;
+margin-left:4px;
+}
+
+/* MOBILE MENU */
+
+.menu-toggle{
+display:none;
+font-size:26px;
+color:white;
+cursor:pointer;
+}
+
+/* SEARCH */
+.search-box{
+    position:relative;
+    width:280px;
+}
+
+.search-box input{
+    width:100%;
+    padding:10px 38px 10px 12px;
+    border-radius:6px;
+    border:1px solid #ccc;
+    outline:none;
+    font-size:15px;
+}
+
+.search-box i{
+    position:absolute;
+    right:12px;
+    top:50%;
+    transform:translateY(-50%);
+    color:#555;
+    cursor:pointer;
+    font-size:15px;
+}
+
+/* MOBILE VIEW */
+
+@media(max-width:768px){
+
+.search{
+display:none;
+}
+
+.nav-links{
+position:absolute;
+top:60px;
+left:0;
+width:100%;
+background:#0f172a;
+flex-direction:column;
+align-items:center;
+display:none;
+}
+
+.nav-links li{
+padding:10px;
+}
+
+.menu-toggle{
+display:block;
+}
+
+}
+
+</style>
+
+
+<header>
+
+<div class="navbar">
+
+<div class="logo">
+<img src="{% static 'Images/logo.png' %}">
+Sports Galaxy
+</div>
+
+<form method="GET" action="{% url 'search_products' %}" class="search-box">
+    <input type="text" name="q" placeholder="Search for products..." value="{{ request.GET.q }}">
+    <i class="fa fa-search" onclick="this.closest('form').submit()" ></i>
+</form>
+
+<div class="menu-toggle" onclick="toggleMenu()">☰</div>
+
+<ul class="nav-links" id="navLinks">
+
+{% if request.session.user_id %}
+    <li><a href="{% url 'home' %}">Home</a></li>
+    <li><a href="{% url 'category' %}">Category</a></li>
+    <li><a href="{% url 'contact' %}">Contact</a></li>
+
+    <li>
+        <a href="{% url 'cart' %}">
+            🛒 Cart <span class="cart-count" id="cartCount">0</span>
+        </a>
+    </li>
+
+    <li><a href="{% url 'dashboard' %}">Hi, {{ request.session.username }}</a></li>
+    <li><a href="{% url 'logout' %}">Logout</a></li>
+{% else %}
+    <li><a href="{% url 'home' %}">Home</a></li>
+    <li><a href="{% url 'category' %}">Category</a></li>
+    <li><a href="{% url 'contact' %}">Contact</a></li>
+
+    <li>
+        <a href="{% url 'cart' %}">
+            🛒 Cart <span class="cart-count" id="cartCount">0</span>
+        </a>
+    </li>
+
+    <li><a href="{% url 'login' %}">Login</a></li>
+    <li><a href="{% url 'login' %}"><i class="fa-solid fa-user"></i></a></li>
+{% endif %}
+</ul>
+
+</div>
+
+</header>
+
+
+<script>
+
+/* MOBILE MENU */
+function toggleMenu(){
+let nav=document.getElementById("navLinks");
+
+if(nav.style.display==="flex"){
+nav.style.display="none";
+}else{
+nav.style.display="flex";
+}
+}
+
+/* CART COUNT */
+function updateCartCount() {
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    let count = 0;
+
+    cart.forEach(item => {
+        count += item.qty || 1;
+    });
+
+    let cartCountEl = document.getElementById("cartCount");
+    if (cartCountEl) {
+        cartCountEl.innerText = count;
+    }
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+    updateCartCount();
+});
+</script>

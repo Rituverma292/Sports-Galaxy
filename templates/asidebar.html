@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <style>
+      *{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Times New Roman', Times, serif;
+}
+
+body{
+  display:flex;
+  background:#eef2f7;
+}
+ 
+    .sidebar{
+  width:240px;
+  height:100vh;
+  background:linear-gradient(180deg,#2c3e50,#1a252f);
+  color:#fff;
+  position:fixed;
+}
+
+.sidebar h2{
+  text-align:center;
+  padding:20px;
+  border-bottom:1px solid #444;
+}
+
+.sidebar ul{
+  list-style:none;
+}
+
+.sidebar ul li{
+  padding:15px 20px;
+}
+
+.sidebar ul li a{
+  color:#fff;
+  text-decoration:none;
+  display:flex;
+  gap:10px;
+}
+
+.sidebar ul li:hover{
+  background:#34495e;
+}
+    </style>
+</head>
+<body>
+    <!-- sidebar.html -->
+
+<div class="sidebar">
+  <h2><i class="fa fa-user-shield"></i> Admin</h2>
+
+  <ul>
+    <li><a href="{% url 'adashboard' %}"><i class="fa fa-home"></i> Dashboard</a></li>
+    <li><a href="{% url 'manage_products' %}"><i class="fa fa-box"></i> Products</a></li>
+    <li><a href="{% url 'manage_categories' %}"><i class="fa fa-list"></i> Categories</a></li>
+    <li><a href="{% url 'manage_users' %}"><i class="fa fa-users"></i> Users</a></li>
+    <li><a href="{% url 'manage_orders' %}"><i class="fa fa-shopping-cart"></i> Orders</a></li>
+    <li><a href="{% url 'view_feedback' %}"><i class="fa fa-comments"></i> Feedback</a></li>
+    <li><a href="{% url 'admin_logout' %}"><i class="fa fa-sign-out-alt"></i> Logout</a></li>
+  </ul>
+</div>
+</body>
+</html>

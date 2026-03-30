@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Results | Sports Galaxy</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Times New Roman', Times, serif;
+        }
+
+        body{
+            background:linear-gradient(135deg,#eef2f7,#dbe7f3);
+            min-height:100vh;
+        }
+
+        .container{
+            max-width:1200px;
+            margin:40px auto;
+            padding:20px;
+        }
+
+        .heading{
+            font-size:38px;
+            color:#1e3a5f;
+            margin-bottom:10px;
+            text-align:center;
+            font-weight:bold;
+        }
+
+        .sub-heading{
+            text-align:center;
+            color:#475569;
+            font-size:18px;
+            margin-bottom:30px;
+        }
+
+        .search-box{
+            max-width:500px;
+            margin:0 auto 35px;
+            position:relative;
+        }
+
+        .search-box input{
+            width:100%;
+            padding:14px 45px 14px 16px;
+            border-radius:12px;
+            border:1px solid #cbd5e1;
+            outline:none;
+            font-size:16px;
+            background:#fff;
+            box-shadow:0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        .search-box i{
+            position:absolute;
+            right:16px;
+            top:50%;
+            transform:translateY(-50%);
+            color:#334155;
+            cursor:pointer;
+            font-size:18px;
+        }
+
+        .result-count{
+            text-align:center;
+            margin-bottom:25px;
+            font-size:20px;
+            color:#1e293b;
+            font-weight:600;
+        }
+
+        .grid{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+            gap:25px;
+        }
+
+        .card{
+            background:#ffffff;
+            border-radius:18px;
+            padding:24px;
+            box-shadow:0 8px 22px rgba(0,0,0,0.08);
+            transition:0.3s ease;
+            border:1px solid #e2e8f0;
+        }
+
+        .card:hover{
+            transform:translateY(-6px);
+            box-shadow:0 12px 28px rgba(0,0,0,0.12);
+        }
+
+        .card h3{
+            color:#0f172a;
+            font-size:24px;
+            margin-bottom:14px;
+        }
+
+        .card p{
+            margin:10px 0;
+            color:#475569;
+            font-size:16px;
+        }
+
+        .tag{
+            display:inline-block;
+            background:#e0f2fe;
+            color:#0369a1;
+            padding:6px 12px;
+            border-radius:20px;
+            font-size:14px;
+            font-weight:600;
+            margin-top:8px;
+        }
+
+        .price{
+            font-size:22px;
+            color:#16a34a;
+            font-weight:bold;
+            margin-top:12px;
+        }
+
+        .stock{
+            font-weight:600;
+            color:#b45309;
+        }
+
+        .not-found{
+            max-width:700px;
+            margin:30px auto;
+            background:#fff;
+            padding:35px 20px;
+            border-radius:18px;
+            text-align:center;
+            box-shadow:0 8px 22px rgba(0,0,0,0.08);
+            color:#b91c1c;
+            font-size:28px;
+            font-weight:bold;
+        }
+
+        .back-btn{
+            display:inline-block;
+            margin:35px auto 0;
+            text-decoration:none;
+            background:#1d4ed8;
+            color:#fff;
+            padding:12px 24px;
+            border-radius:10px;
+            font-size:16px;
+            transition:0.3s ease;
+        }
+
+        .back-btn:hover{
+            background:#1e40af;
+        }
+
+        .btn-wrap{
+            text-align:center;
+        }
+
+        @media(max-width:768px){
+            .heading{
+                font-size:30px;
+            }
+
+            .sub-heading{
+                font-size:16px;
+            }
+
+            .card h3{
+                font-size:21px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <div class="heading">Search Products</div>
+    <div class="sub-heading">Find your favorite sports items quickly</div>
+
+    <form method="GET" action="{% url 'search_products' %}" class="search-box">
+        <input type="text" name="q" placeholder="Search for products..." value="{{ query }}">
+        <i class="fa fa-search" onclick="this.closest('form').submit()"></i>
+    </form>
+
+    {% if query %}
+        <div class="result-count">
+            {{ products|length }} result{{ products|length|pluralize }} found for "<span style="color:#2563eb;">{{ query }}</span>"
+        </div>
+
+        {% if products %}
+            <div class="grid">
+                {% for p in products %}
+                <div class="card">
+                    <h3>{{ p.product_name }}</h3>
+                    <p class="price">₹{{ p.price }}</p>
+                    <p><strong>Category:</strong> {{ p.category }}</p>
+                    <p class="stock"><strong>Stock:</strong> {{ p.stock }}</p>
+                    <span class="tag">Sports Product</span>
+                </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="not-found">
+                Product not found
+            </div>
+        {% endif %}
+    {% else %}
+        <div class="not-found">
+            Please enter a product name
+        </div>
+    {% endif %}
+
+    <div class="btn-wrap">
+        <a href="{% url 'home' %}" class="back-btn">← Back to Home</a>
+    </div>
+
+</div>
+
+</body>
+</html>

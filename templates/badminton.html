@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Badminton Products</title>
+
+<style>
+
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f6f7fb;
+    
+
+}
+
+.container {
+    max-width: 1200px;
+    margin: auto;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: #fff;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    padding: 15px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card img {
+    width: 100%;
+    height: 200px;
+    object-fit: contain;
+    transition: 0.4s;
+}
+
+.card img:hover {
+    transform: scale(1.1);
+}
+
+.title {
+    font-size: 15px;
+    margin: 10px 0;
+    height: 45px;
+}
+
+.price {
+    font-weight: bold;
+    color: #2563eb;
+}
+
+.old-price {
+    text-decoration: line-through;
+    color: gray;
+    font-size: 14px;
+}
+
+.save {
+    color: green;
+    font-size: 14px;
+    margin: 5px 0;
+}
+
+.stars {
+    color: gold;
+    margin: 5px 0;
+}
+
+button {
+    background: #222;
+    border: none;
+    color: white;
+    padding: 10px;
+    width: 100%;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+button:hover {
+    background:#222;
+}
+
+.buy-btn {
+    background:#e63946;
+    margin-top: 8px;
+}
+
+.buy-btn:hover {
+    background: #e63946;
+}
+
+</style>
+</head>
+
+<body>
+    {% include 'header.html' %}
+
+    
+<div class="container">
+    <h1>Badminton Products</h1>
+
+    <div class="product-grid" id="products"></div>
+</div>
+
+
+
+
+<script>
+   const products = [
+    {name:"Yonex Arcsaber 11 Play", img:"https://www.khelmart.com/pub/media/catalog/product/cache/1c2c7e97aac2e27992e1e81c0cbf917a/a/r/arcsaber_11_play_badminton_racket.jpg", price:1699},
+    {name:"Yonex Astrox 77 Play", img:"https://www.nydhi.com/cdn/shop/files/yonex-astrox-77-play-badminton-combo-set.png?v=1686031943", price:2599},
+    {name:"Yonex Voltric Lite 40i", img:"https://www.khelmart.com/pub/media/catalog/product/cache/17f9d7b4073b4081009ee8934283f387/1/_/1_96.jpg", price:1859},
+    {name:"Li-Ning G-Force 3700", img:"https://m.media-amazon.com/images/I/81+GeoBTZ3L.jpg", price:1099},
+    {name:"Cosco Feather Shuttlecock", img:"https://sportscrick.com/wp-content/uploads/2021/10/WhatsApp-Image-2025-03-01-at-5.44.35-PM.jpeg", price:399},
+    {name:"Yonex Mavis 350", img:"https://smashhub.in/wp-content/uploads/2024/05/IMG-5224_2fc8bb8f-ec54-48ee-941a-93171b11ee52.jpg", price:249},
+    {name:"Apacs Finapi 232", img:"https://m.media-amazon.com/images/I/71YhP9UJEDL._AC_UF894,1000_QL80_.jpg", price:899},
+    {name:"Badminton Kit Bag", img:"https://m.media-amazon.com/images/I/41IFdxB5KlL._AC_SR290,290_.jpg", price:799},
+    {name:"Grip Pack (10 pcs)", img:"https://m.media-amazon.com/images/I/91WhXRO7wIL._AC_UF894,1000_QL80_.jpg", price:299},
+    {name:"Portable Badminton Net", img:"https://img.lazcdn.com/g/ff/kf/S3673f443755b4b12a436f0d3844821fcj.jpg_720x720q80.jpg", price:1499},
+    {name:"Apacs Z Power 900 RP+ Lite", img:"https://www.khelmart.com/pub/media/catalog/product/cache/712b931dac1b924a11d1b7282ad89910/a/p/apacs_z_power_900_rp_super_lite_unstrung_badminton_racket.jpg", price:1999},
+    {name:"XP 90 Badminton Racket", img:"https://www.khelmart.com/pub/media/catalog/product/cache/712b931dac1b924a11d1b7282ad89910/s/e/set_of_2_li_ning_smash_xp_90_badminton_racket.jpg", price:1599}
+];
+
+
+let container = document.getElementById("products");
+
+products.forEach((item, index) => {
+    container.innerHTML += `
+        <div class="card">
+            <img src="${item.img}">
+            <div class="title">${item.name}</div>
+            <div class="price">₹${item.price}</div>
+            <button onclick="addToCart(${index})">Add To Cart</button>
+            <button class="buy-btn" onclick="buyNow(${index})">Buy Now</button>
+
+        </div>
+    `;
+});
+
+function addToCart(index) {
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    let product = products[index];
+
+    let existing = cart.find(item => item.name === product.name);
+
+    if (existing) {
+        existing.qty += 1;
+    } else {
+        cart.push({...product, qty: 1});
+    }
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+    alert(product.name + " added to cart!");
+}
+
+function buyNow(index) {
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    let product = products[index];
+
+    let existing = cart.find(item => item.name === product.name);
+
+    if (existing) {
+        existing.qty += 1;
+    } else {
+        cart.push({...product, qty: 1});
+    }
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+
+    // Redirect to cart page
+    window.location.href = "{% url 'cart' %}";
+}
+
+
+</script>
+
+</body>
+</html>

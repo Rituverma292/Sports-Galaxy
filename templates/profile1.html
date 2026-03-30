@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>My Profile</title>
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Times New Roman', Times, serif;
+}
+
+body{
+background:#f4f6f9;
+}
+
+/* MAIN CONTENT */
+
+.main{
+margin-left:250px;
+padding:40px;
+}
+
+/* PAGE TITLE */
+
+.page-title{
+font-size:26px;
+font-weight:600;
+margin-bottom:25px;
+color:#333;
+}
+
+/* PROFILE CARD */
+
+.profile-card{
+background:white;
+border-radius:10px;
+box-shadow:0 4px 10px rgba(0,0,0,0.08);
+padding:25px;
+}
+
+/* TABLE STYLE */
+
+table{
+width:100%;
+border-collapse:collapse;
+}
+
+table th{
+background:#0f172a;
+color:white;
+padding:14px;
+text-align:left;
+font-size:15px;
+}
+
+table td{
+padding:14px;
+border-bottom:1px solid #eee;
+font-size:14px;
+}
+
+table tr:hover{
+background:#f8f9fa;
+transition:.2s;
+}
+
+/* ICON STYLE */
+
+.icon{
+color:#0f172a;
+margin-right:8px;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media(max-width:768px){
+
+.main{
+margin-left:0;
+padding:20px;
+}
+
+table{
+font-size:13px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+{% include 'sidebar.html' %}
+
+<div class="main">
+
+<h2 class="page-title"><i class="fa fa-user icon"></i>My Profile</h2>
+
+<div class="profile-card">
+
+<table>
+
+<tr>
+<th><i class="fa fa-user"></i> Name</th>
+<th><i class="fa fa-envelope"></i> Email</th>
+<th><i class="fa fa-phone"></i> Phone</th>
+<th><i class="fa fa-location-dot"></i> Address</th>
+<th><i class="fa fa-location-dot"></i> Password</th>
+</tr>
+
+{% for user in users %}
+
+<tr>
+
+<td>{{user.username}}</td>
+<td>{{user.email}}</td>
+<td>{{user.phone}}</td>
+<td>{{user.address}}</td>
+<td>{{user.password}}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manage Feedback</title>
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Times New Roman', Times, serif;
+}
+
+body{
+  background:#f4f6f9;
+}
+
+.main{
+  margin-left:250px;
+  padding:30px;
+}
+
+.title{
+  font-size:28px;
+  margin-bottom:20px;
+  color:#2c3e50;
+  font-weight:bold;
+}
+
+.table-box{
+  background:#fff;
+  border-radius:14px;
+  box-shadow:0 4px 15px rgba(0,0,0,0.1);
+  overflow:hidden;
+}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+}
+
+thead{
+  background:#2c3e50;
+  color:#fff;
+}
+
+th{
+  padding:14px 12px;
+  text-align:center;
+  font-size:16px;
+}
+
+td{
+  padding:14px 12px;
+  text-align:center;
+  border-bottom:1px solid #eee;
+  vertical-align:middle;
+}
+
+tbody tr:hover{
+  background:#f8fafc;
+}
+
+.comment-box{
+  max-width:350px;
+  margin:auto;
+  white-space:normal;
+  word-break:break-word;
+  color:#334155;
+}
+
+.rating{
+  color:#f59e0b;
+  font-weight:bold;
+  font-size:16px;
+}
+
+.action-btn{
+  display:inline-block;
+  padding:8px 14px;
+  border:none;
+  border-radius:8px;
+  color:white;
+  text-decoration:none;
+  font-size:14px;
+  cursor:pointer;
+  transition:0.3s ease;
+}
+
+.delete-btn{
+  background:#dc2626;
+}
+
+.delete-btn:hover{
+  background:#b91c1c;
+}
+
+.empty-row{
+  padding:30px;
+  font-size:18px;
+  color:#64748b;
+}
+
+.top-cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:18px;
+  margin-bottom:25px;
+}
+
+.card{
+  background:white;
+  border-radius:14px;
+  padding:20px;
+  box-shadow:0 4px 15px rgba(0,0,0,0.08);
+}
+
+.card h3{
+  font-size:18px;
+  color:#475569;
+  margin-bottom:8px;
+}
+
+.card p{
+  font-size:28px;
+  font-weight:bold;
+  color:#1e293b;
+}
+
+@media(max-width:992px){
+  .main{
+    margin-left:0;
+    padding:20px;
+  }
+
+  .table-box{
+    overflow-x:auto;
+  }
+
+  table{
+    min-width:800px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+{% include 'sidebar.html' %}
+
+<div class="main">
+
+  <h2 class="title"><i class="fa fa-comments"></i> Manage Feedback</h2>
+
+  <div class="top-cards">
+    <div class="card">
+      <h3>Total Feedback</h3>
+      <p>{{ feedbacks|length }}</p>
+    </div>
+  </div>
+
+  <div class="table-box">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Comment</th>
+          <th>Rating</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        {% for f in feedbacks %}
+        <tr>
+          <td>{{ f.feedback_id }}</td>
+
+          <td>
+            <div class="comment-box">
+              {{ f.comment }}
+            </div>
+          </td>
+
+          <td class="rating">
+            {% for i in "12345" %}
+              {% if forloop.counter <= f.rating %}
+                <i class="fa fa-star"></i>
+              {% else %}
+                <i class="fa-regular fa-star"></i>
+              {% endif %}
+            {% endfor %}
+            <br>
+            {{ f.rating }} / 5
+          </td>
+
+          <td>
+            <a href="{% url 'delete_feedback' f.feedback_id %}"
+               class="action-btn delete-btn"
+               onclick="return confirm('Are you sure you want to delete this feedback?')">
+               <i class="fa fa-trash"></i> Delete
+            </a>
+          </td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="4" class="empty-row">No feedback found</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+</div>
+
+</body>
+</html>

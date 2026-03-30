@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Sports Galaxy - Cricket Accessories</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+
+body{
+    background:#f5f7fa;
+}
+
+/* Layout */
+.container{
+    display:flex;
+    padding:20px;
+    gap:20px;
+}
+
+/* Sidebar */
+.sidebar{
+    width:260px;
+    background:white;
+    border-radius:10px;
+    padding:15px;
+    height:fit-content;
+}
+.sidebar h2{
+    background:#3b77ff;
+    color:white;
+    padding:10px;
+    border-radius:6px;
+    font-size:18px;
+}
+.filter{
+    margin-top:15px;
+    padding:10px 0;
+    border-bottom:1px solid #eee;
+    cursor:pointer;
+}
+
+/* Main */
+.main{
+    flex:1;
+}
+
+
+
+/* Products */
+.products{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+    gap:20px;
+}
+.card{
+    background:white;
+    border-radius:15px;
+    padding:15px;
+    box-shadow:0 5px 10px rgba(0,0,0,0.08);
+    transition:0.3s;
+}
+.card:hover{
+    transform:translateY(-8px);
+}
+.card img{
+    width:100%;
+    height:200px;
+    object-fit:contain;
+}
+.price{
+    color:#3b77ff;
+    font-weight:bold;
+    margin:8px 0;
+}
+.btn{
+    background:#3b77ff;
+    color:white;
+    border:none;
+    padding:10px;
+    width:100%;
+    border-radius:25px;
+    cursor:pointer;
+}
+.btn:hover{
+    background:#265ce5;
+}
+
+
+
+
+.page-title{
+  padding:40px 80px 10px;
+}
+
+.page-title h2{
+  font-size:28px;
+  color:#111827;
+}
+
+    .btn-group{
+  display:flex;
+  gap:10px;
+}
+
+.btn-group button{
+  flex:1;
+  padding:9px;
+  border:none;
+  border-radius:8px;
+  font-size:13px;
+  cursor:pointer;
+}
+
+.cart-btn{
+  background:#111827;
+  color:white;
+}
+
+.cart-btn:hover{
+  background:#000;
+}
+
+.buy-btn{
+  background:#ef4444;
+  color:white;
+}
+
+.buy-btn:hover{
+  background:#dc2626;
+}
+
+</style>
+</head>
+
+<body>
+  {% include 'header.html' %}
+
+  <div class="page-title">
+  <h2>Cricket Equipment</h2>
+</div>
+
+<div class="container">
+    <!-- Main Content -->
+    <div class="main">
+        <!-- Products -->
+        <div class="products">
+            <div class="card">
+                <img src="https://tse3.mm.bing.net/th/id/OIP.e_y23QmuidJkRzVCNNucQAHaHa?pid=Api&P=0&h=180">
+                <h4>Cricket Bat</h4>
+                <div class="price">₹999</div>
+                <div class="btn-group">
+                <button class="cart-btn" onclick="addToCart('Cricket Bat',999,'https://tse3.mm.bing.net/th/id/OIP.e_y23QmuidJkRzVCNNucQAHaHa?pid=Api&P=0&h=180')">Add to Cart</button>
+                <button class="buy-btn" onclick="buyNow('Cricket Bat',999,'https://tse3.mm.bing.net/th/id/OIP.e_y23QmuidJkRzVCNNucQAHaHa?pid=Api&P=0&h=180')">Buy Now</button>
+                </div>
+            </div>
+
+
+            <div class="card">
+                <img src="https://wallpapercave.com/wp/wp2644721.jpg">
+                <h4>Cricket Ball</h4>
+                <div class="price">₹199</div>
+                <div class="btn-group">
+                <button class="cart-btn" onclick="addToCart('Cricket Ball',199,'https://wallpapercave.com/wp/wp2644721.jpg')">Add to Cart</button>
+                <button class="buy-btn" onclick="buyNow('Cricket Ball',199,'https://wallpapercave.com/wp/wp2644721.jpg')">Buy Now</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://i5.walmartimages.com/seo/Franklin-Sports-MLB-Freeflex-Baseball-Batting-Gloves-Gray-Black-Youth-X-Small-Pair_46d42407-b56e-4f24-9f63-d44400d9ee02.4813def303173b5a7e9ac7476fe371d5.jpeg">
+                <h4>Batting Gloves</h4>
+                <div class="price">₹999</div>
+                <div class="btn-group">
+                <button class="cart-btn" onclick="addToCart('Batting Gloves',299,'https://i5.walmartimages.com/seo/Franklin-Sports-MLB-Freeflex-Baseball-Batting-Gloves-Gray-Black-Youth-X-Small-Pair_46d42407-b56e-4f24-9f63-d44400d9ee02.4813def303173b5a7e9ac7476fe371d5.jpeg')">Add to Cart</button>
+                <button class="buy-btn"  onclick="buyNow('Batting Gloves',299,'https://i5.walmartimages.com/seo/Franklin-Sports-MLB-Freeflex-Baseball-Batting-Gloves-Gray-Black-Youth-X-Small-Pair_46d42407-b56e-4f24-9f63-d44400d9ee02.4813def303173b5a7e9ac7476fe371d5.jpeg')">Buy Now</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://isportscricket.com/wp-content/uploads/2023/08/SG-ECOLITE-RED-LEG-GUARD-1.png">
+                <h4>Batting Pads</h4>
+                <div class="price">₹599</div>
+                <div class="btn-group">
+                <button class="cart-btn" onclick="addToCart('Batting Pads',599,'https://isportscricket.com/wp-content/uploads/2023/08/SG-ECOLITE-RED-LEG-GUARD-1.png')">Add to Cart</button>
+                <button class="buy-btn" onclick="buyNow('Batting Pads',599,'https://isportscricket.com/wp-content/uploads/2023/08/SG-ECOLITE-RED-LEG-GUARD-1.png')">Buy Now</button>
+                </div>
+            </div>
+
+              <div class="card">
+                <img src="https://cdn11.bigcommerce.com/s-kqqq4c5/images/stencil/1280x1280/products/585/1384/SHREY_PROGUARD_TITAN__16978.1680470456.jpg?c=2">
+                <h4>Cricket Helmet</h4>
+                <div class="price">₹199</div>
+                <div class="btn-group">
+                <button class="cart-btn" onclick="addToCart('Cricket Helmet',199,'https://cdn11.bigcommerce.com/s-kqqq4c5/images/stencil/1280x1280/products/585/1384/SHREY_PROGUARD_TITAN__16978.1680470456.jpg?c=2')">Add to Cart</button>
+                <button class="buy-btn" onclick="buyNow('Cricket Helmet',199,'https://cdn11.bigcommerce.com/s-kqqq4c5/images/stencil/1280x1280/products/585/1384/SHREY_PROGUARD_TITAN__16978.1680470456.jpg?c=2')">Buy Now</button>
+                </div>
+            </div>
+
+              <div class="card">
+                <img src="https://m.media-amazon.com/images/I/81NufdponwL.jpg">
+                <h4>Cricket Arm Guard</h4>
+                <div class="price">₹299</div>
+                <div class="btn-group">
+                <button class="cart-btn" onclick="addToCart('Cricket Arm Guard',299,'https://m.media-amazon.com/images/I/81NufdponwL.jpg')">Add to Cart</button>
+                <button class="buy-btn" onclick="buyNow('Cricket Arm Guard',299,'https://m.media-amazon.com/images/I/81NufdponwL.jpg')">Buy Now</button>
+                </div>
+            </div>
+
+
+              <div class="card">
+                <img src="https://i0.wp.com/kaboomsport.com/wp-content/uploads/2022/07/ss-professional-wk-gloves.jpg?fit=1500%2C1147&ssl=1">
+                <h4>Wicket Keeping Gloves</h4>
+                <div class="price">₹399</div>
+                <div class="btn-group">
+                <button class="cart-btn" onclick="addToCart('Wicket Keeping Gloves',399,'https://i0.wp.com/kaboomsport.com/wp-content/uploads/2022/07/ss-professional-wk-gloves.jpg?fit=1500%2C1147&ssl=1')">Add to Cart</button>
+                <button class="buy-btn" onclick="buyNow('Wicket Keeping Gloves',399,'https://i0.wp.com/kaboomsport.com/wp-content/uploads/2022/07/ss-professional-wk-gloves.jpg?fit=1500%2C1147&ssl=1')">Buy Now</button>
+                </div>
+            </div>
+
+              <div class="card">
+                <img src="https://cricketwarehouse.com.au/cdn/shop/files/dsc-pearla-2000-wicket-keeping-pads-994571.jpg?v=1721858957&width=1500">
+                <h4>Wicket Keeping Pads</h4>
+                <div class="price">₹299</div>
+                <div class="btn-group">
+                <button class="cart-btn" onclick="addToCart('Wicket Keeping Pads',299,'https://cricketwarehouse.com.au/cdn/shop/files/dsc-pearla-2000-wicket-keeping-pads-994571.jpg?v=1721858957&width=1500')">Add to Cart</button>
+                <button class="buy-btn" onclick="buyNow('Wicket Keeping Pads',299,'https://cricketwarehouse.com.au/cdn/shop/files/dsc-pearla-2000-wicket-keeping-pads-994571.jpg?v=1721858957&width=1500')">Buy Now</button>
+                </div>
+            </div>
+
+             <div class="card">
+                <img src="http://sjsports.com.au/cdn/shop/files/mrf-kitbag-vk18-le_0_0.png?v=1700654394">
+                <h4>Cricket Kit Bag</h4>
+                <div class="price">₹599</div>
+                <div class="btn-group">
+                <button class="cart-btn" onclick="addToCart('Cricket Kit Bag',599,'http://sjsports.com.au/cdn/shop/files/mrf-kitbag-vk18-le_0_0.png?v=1700654394')">Add to Cart</button>
+                <button class="buy-btn" onclick="buyNow('Cricket Kit Bag',599,'http://sjsports.com.au/cdn/shop/files/mrf-kitbag-vk18-le_0_0.png?v=1700654394')">Buy Now</button>
+                </div>
+            </div>
+
+
+             <div class="card">
+                <img src="https://png.pngitem.com/pimgs/s/133-1330828_cricket-png-transparent-cricket-stump-png-png-download.png">
+                <h4>Throwdown Stumps</h4>
+                <div class="price">₹499</div>
+                <div class="btn-group">
+                <button class="cart-btn" onclick="addToCart('Throwdown Stumps',499,'https://png.pngitem.com/pimgs/s/133-1330828_cricket-png-transparent-cricket-stump-png-png-download.png')">Add to Cart</button>
+                <button class="buy-btn" onclick="buyNow('Throwdown Stumps',499,'https://png.pngitem.com/pimgs/s/133-1330828_cricket-png-transparent-cricket-stump-png-png-download.png')">Buy Now</button>
+                </div>
+            </div>
+
+
+             <div class="card">
+                <img src="https://cdn11.bigcommerce.com/s-b2ffp3so4r/images/stencil/1280x1280/products/12473/101855/cpcc1618s7x_nv__49342.1695056484.jpg?c=2">
+                <h4>Chest Guard</h4>
+                <div class="price">₹299</div>
+                <div class="btn-group">
+                <button class="cart-btn" onclick="addToCart('Chest Guard',299,'https://cdn11.bigcommerce.com/s-b2ffp3so4r/images/stencil/1280x1280/products/12473/101855/cpcc1618s7x_nv__49342.1695056484.jpg?c=2')">Add to Cart</button>
+                <button class="buy-btn" onclick="buyNow('Chest Guard',299,'https://cdn11.bigcommerce.com/s-b2ffp3so4r/images/stencil/1280x1280/products/12473/101855/cpcc1618s7x_nv__49342.1695056484.jpg?c=2')">Buy Now</button>
+                </div>
+            </div>
+
+             <div class="card">
+                <img src="https://capshop.store/wp-content/uploads/2020/02/6_Women-Men-Hat-Curved-Sun-Visor-Light-Board-Solid-Color-Baseball-Cap-Men-Cap-Outdoor-Sun.jpg">
+                <h4>Caps</h4>
+                <div class="price">₹99</div>
+                <div class="btn-group">
+                <button class="cart-btn" onclick="addToCart('Wicket Keeping Pads',99,'https://capshop.store/wp-content/uploads/2020/02/6_Women-Men-Hat-Curved-Sun-Visor-Light-Board-Solid-Color-Baseball-Cap-Men-Cap-Outdoor-Sun.jpg')">Add to Cart</button>
+                <button class="buy-btn" onclick="buyNow('Wicket Keeping Pads',99,'https://capshop.store/wp-content/uploads/2020/02/6_Women-Men-Hat-Curved-Sun-Visor-Light-Board-Solid-Color-Baseball-Cap-Men-Cap-Outdoor-Sun.jpg')">Buy Now</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+// Optional auto scroll slider
+const slider = document.getElementById('shopby');
+let scrollAmount = 0;
+
+setInterval(() => {
+    slider.scrollLeft += 1;
+    if(slider.scrollLeft + slider.clientWidth >= slider.scrollWidth){
+        slider.scrollLeft = 0;
+    }
+}, 30);
+
+
+function addToCart(name, price, img){
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+  let existing = cart.find(item => item.name === name);
+
+  if(existing){
+    existing.qty += 1;
+  } else {
+    cart.push({
+      name: name,
+      price: price,
+      img: img,
+      qty: 1
+    });
+  }
+
+  localStorage.setItem("cart", JSON.stringify(cart));
+  alert(name + " added to cart!");
+}
+
+function buyNow(name, price, img){
+  addToCart(name, price, img);
+  window.location.href = "{% url 'cart' %}";
+}
+
+</script>
+
+</body>
+</html>

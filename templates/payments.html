@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    {% include 'sidebar.html' %}
+
+<style>
+
+.main{
+margin-left:250px;
+padding:30px;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+background:white;
+}
+
+table th,table td{
+padding:12px;
+border:1px solid #ddd;
+text-align:center;
+}
+
+table th{
+background:#0f172a;
+color:white;
+}
+
+h2{
+margin-bottom:20px;
+}
+
+</style>
+
+
+<div class="main">
+
+<h2>Payment History</h2>
+
+<table>
+
+<tr>
+<th>Payment ID</th>
+<th>Order ID</th>
+<th>Amount (₹)</th>
+<th>Date</th>
+</tr>
+
+{% for p in payments %}
+
+<tr>
+
+<td>{{p.payment_id}}</td>
+<td>{{p.order_id}}</td>
+<td>{{p.amount}}</td>
+<td>{{p.payment_date}}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+    
+</body>
+</html>

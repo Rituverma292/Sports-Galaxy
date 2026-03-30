@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sports Galaxy </title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+
+  <style>
+
+
+    /* ===== Top Category Row ===== */
+    .category-strip {
+      background: #fff;
+      padding: 20px 10px;
+    }
+
+    .category-container {
+      max-width: 1200px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+      gap: 15px;
+      text-align: center;
+    }
+
+    .cat-item {
+      cursor: pointer;
+    }
+
+    .cat-item img {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid #e5e5e5;
+      padding: 8px;
+      background: #fff;
+      transition: 0.3s;
+    }
+
+    .cat-item:hover img {
+      transform: scale(1.05);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    .cat-item p {
+      font-size: 14px;
+      margin-top: 8px;
+      color: #333;
+    }
+
+    /* ===== Main Layout ===== */
+    .main-wrapper {
+      max-width: 1200px;
+      margin: 20px auto;
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 15px;
+    }
+    .menu-toggle {
+      display: none;
+      font-size: 26px;
+      color: white;
+      cursor: pointer;
+    }
+
+@media(max-width: 768px){
+  .nav-links {
+    position: absolute;
+    top: 60px;
+    right: 0;
+    background: #0f172a;
+    width: 200px;
+    flex-direction: column;
+    padding: 15px;
+    display: none;
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+}
+
+
+    /* Sidebar */
+    .sidebar {
+      background: #3f4452;
+      color: #fff;
+      padding: 20px;
+      border-radius: 6px;
+    }
+
+    .sidebar h2 {
+      font-size: 20px;
+      margin-bottom: 15px;
+    }
+
+    .sidebar ul {
+      list-style: none;
+    }
+
+    .sidebar li {
+      padding: 10px 0;
+      font-size: 15px;
+      cursor: pointer;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .sidebar li:hover {
+      color: #00c2ff;
+    }
+
+    /* ===== Slider Section ===== */
+    .banner {
+      position: relative;
+      border-radius: 6px;
+      overflow: hidden;
+      background: #000;
+    }
+
+    .banner img {
+      width: 100%;
+      height: 360px;
+      object-fit: cover;
+      display: block;
+    }
+
+    
+
+   
+    .arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: #fff;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+
+    .arrow.left { left: 15px; }
+    .arrow.right { right: 15px; }
+
+    /* ===== Responsive ===== */
+    @media(max-width: 900px) {
+      .main-wrapper {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        order: 2;
+      }
+
+      .banner img {
+        height: 240px;
+      }
+    }
+    a{
+        text-transform: none;
+        color:white;
+    }
+
+    .container {
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 10px;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.product-card {
+  background: #fff;
+  border-radius: 15px;
+  padding: 15px;
+  box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+  text-align: center;
+}
+
+.product-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: contain;
+}
+
+.product-card h3 {
+  font-size: 15px;
+  margin: 10px 0;
+}
+
+.price {
+  font-size: 16px;
+  margin: 5px 0;
+}
+
+.old {
+  text-decoration: line-through;
+  color: gray;
+  margin-right: 5px;
+}
+
+.new {
+  color: #0057ff;
+  font-weight: bold;
+}
+
+.save {
+  color: green;
+  font-weight: bold;
+  font-size: 14px;
+  margin: 5px 0;
+}
+
+.btn {
+  background: #3b74f2;
+  border: none;
+  color: white;
+  padding: 12px;
+  width: 100%;
+  border-radius: 30px;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.btn:hover {
+  background: #245ae0;
+}
+
+
+.product-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: contain;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.product-card:hover img {
+  transform: scale(1.08);
+}
+    
+
+    .footer {
+  background-color:beige;
+  padding: 40px 20px 0;
+  font-family: Arial, sans-serif;
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 30px;
+}
+
+.footer h3 {
+  margin-bottom: 15px;
+  color: #333;
+}
+
+.footer p, .footer a {
+  font-size: 14px;
+  color: #555;
+  text-decoration: none;
+  line-height: 1.8;
+}
+
+.footer a:hover {
+  text-decoration: underline;
+}
+
+.newsletter input {
+  padding: 10px;
+  width: 65%;
+  border: 1px solid #ccc;
+  outline: none;
+}
+
+.newsletter button {
+  padding: 10px 15px;
+  background: #c6f000;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.social {
+  margin: 15px 0;
+}
+
+.social i {
+ 
+  cursor: pointer;
+}
+
+.footer-bottom {
+  background: #555;
+  color: white;
+  text-align: center;
+  padding: 12px;
+  margin-top: 30px;
+}
+
+.payment {
+  float: right;
+  margin-top: -30px;
+}
+
+/* Responsive */
+@media(max-width: 768px){
+  .footer-container {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media(max-width: 500px){
+  .footer-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+.btn-group{
+  display:flex;
+  gap:10px;
+  margin-top:10px;
+}
+
+.btn-group button{
+  flex:1;
+  padding:8px;
+  border:none;
+  border-radius:6px;
+  cursor:pointer;
+  background:#222;
+  color:white;
+}
+
+.btn-group .buy{
+  background:#e63946;
+}
+  </style>
+</head>
+<body>
+  {% include 'header.html' %}
+  <!-- ===== Top Categories ===== -->
+  <section class="category-strip">
+    <div class="category-container">
+      <div class="cat-item"><a href="{% url 'Fitness' %}"><img src="https://cdn-icons-png.flaticon.com/512/2972/2972185.png"><p>Fitness Equip.</p></a></div>
+      <div class="cat-item"><a href="{% url 'other' %}"><img src="https://tse2.mm.bing.net/th/id/OIP.5kVVU-cdnyvBXsVpSJW-gQHaDt?pid=Api&P=0&h=180"><p>Other Accessories</p></a></div>
+
+      <div class="cat-item"><a href="{% url 'cycling' %}"><img src="https://www.technogym.com/wpress/wp-content/uploads/2024/05/cyclingFB-1.png"><p>Cycling</p></a></div>
+      <div class="cat-item"><a href="{% url 'cricket' %}"><img src="https://wallpapercave.com/wp/wp3099553.jpg"><p>Cricket</p></a></div>
+      <div class="cat-item"><a href="{% url 'badminton' %}"><img src="https://cdn.pixabay.com/photo/2016/05/31/23/21/badminton-1428046_1280.jpg"><p>Badminton</p></a></div>
+      <div class="cat-item"><a href="{% url 'wear_categories' %}"><img src="https://www.transparentpng.com/thumb/sports-wear/cricket-netball-hockey-cup-match-championship-sports-wear-png-12.png"><p>Wear</p></a></div>
+
+    </div>
+  </section>
+
+  <!-- ===== Sidebar + Banner ===== -->
+  <section class="main-wrapper">
+
+    <aside class="sidebar">
+      <h2>Sports & Fitness</h2>
+      <ul>
+        <li>Cricket</li>
+        <li>Badminton</li>
+        <li>Football</li>
+        <li>Tennis</li>
+        <li>Skating & Scooters</li>
+        <li>Golf</li>
+      </ul>
+    </aside>
+
+    <div class="banner">
+      <img id="sliderImage" src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=1400&q=80">
+
+      
+      <div class="arrow left" onclick="prevSlide()">❮</div>
+      <div class="arrow right" onclick="nextSlide()">❯</div>
+    </div>
+
+  </section>
+
+  <div class="container">
+  <div class="products">
+
+    <!-- Product 1 -->
+    <div class="product-card">
+      <img src="https://cdn.sweatband.com/yonex_power_cushion_65_z_mens_badminton_shoes_yonex_power_cushion_65_z_mens_badminton_shoes_2000x2000.jpg">
+      <h3>Yonex Badminton Shoes </h3>
+      <div class="price">
+        <span class="old">₹3,890</span>
+        <span class="new">₹2,599</span>
+      </div>
+      <div class="save">SAVE 33%</div>
+      
+       <div class="btn-group">
+          <button onclick="addToCart('Yonex Badminton Shoes',2599,'https://cdn.sweatband.com/yonex_power_cushion_65_z_mens_badminton_shoes_yonex_power_cushion_65_z_mens_badminton_shoes_2000x2000.jpg')">Add to Cart</button>
+         <button class="buy" onclick="buyNow('Yonex Badminton Shoes',2599,'https://cdn.sweatband.com/yonex_power_cushion_65_z_mens_badminton_shoes_yonex_power_cushion_65_z_mens_badminton_shoes_2000x2000.jpg')">Buy Now</button>
+          </div>
+
+    </div>
+
+    <!-- Product 2 -->
+    <div class="product-card">
+      <img src="https://5.imimg.com/data5/SELLER/Default/2024/2/384290268/LQ/IR/AV/211080131/c1-dz0zggwt1.jpg">
+      <h3>Nivia Football Shoes </h3>
+      <div class="price">
+        <span class="old">₹3,500</span>
+        <span class="new">₹2,499</span>
+      </div>
+      <div class="save">SAVE 29%</div>
+          <div class="btn-group">
+          <button onclick="addToCart('Nivia Football Shoes',2499,'https://5.imimg.com/data5/SELLER/Default/2024/2/384290268/LQ/IR/AV/211080131/c1-dz0zggwt1.jpg')">Add to Cart</button>
+         <button class="buy" onclick="buyNow('Nivia Football Shoes',2499,'https://5.imimg.com/data5/SELLER/Default/2024/2/384290268/LQ/IR/AV/211080131/c1-dz0zggwt1.jpg')">Buy Now</button>
+          </div>
+    </div>
+
+    <!-- Product 3 -->
+    <div class="product-card">
+      <img src="https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_600,h_600/global/311882/01/sv01/fnd/IND/fmt/png/Skyrocket-Lite-Men's-Running-Shoes">
+      <h3>Puma Shoes Black</h3>
+      <div class="price">
+        <span class="old">₹4,200</span>
+        <span class="new">₹2,899</span>
+      </div>
+      <div class="save">SAVE 31%</div>
+          <div class="btn-group">
+          <button onclick="addToCart('Puma Shoes Black',2899,'https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_600,h_600/global/311882/01/sv01/fnd/IND/fmt/png/Skyrocket-Lite-Mens-Running-Shoes')">Add to Cart</button>
+         <button class="buy" onclick="buyNow('Puma Shoes Black',2899,'https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_600,h_600/global/311882/01/sv01/fnd/IND/fmt/png/Skyrocket-Lite-Mens-Running-Shoes')">Buy Now</button>
+          </div>
+
+    </div>
+
+    <!-- Product 4 -->
+    <div class="product-card">
+      <img src="https://www.bigvalueshop.com/wp-content/uploads/2024/06/Cosco-Dynamite-Kashmir-Willow-Cricket-Bat_cover.jpg">
+      <h3>Cosco Cricket Bat</h3>
+      <div class="price">
+        <span class="old">₹2,000</span>
+        <span class="new">₹1,399</span>
+      </div>
+      <div class="save">SAVE 30%</div>
+          <div class="btn-group">
+        <button onclick="addToCart('Cosco Cricket Bat',1399,'https://www.bigvalueshop.com/wp-content/uploads/2024/06/Cosco-Dynamite-Kashmir-Willow-Cricket-Bat_cover.jpg')">Add to Cart</button>
+        <button class="buy" onclick="buyNow('Cosco Cricket Bat',1399,'https://www.bigvalueshop.com/wp-content/uploads/2024/06/Cosco-Dynamite-Kashmir-Willow-Cricket-Bat_cover.jpg')">Buy Now</button>
+          </div>
+
+    </div>
+
+    <!-- Product 5 -->
+    <div class="product-card">
+      <img src="https://www.nzcricketstore.com/cdn/shop/products/sg-t20i-pro-cricket-helmet-377914.jpg?v=1671202717">
+      <h3>SG Cricket Helmet</h3>
+      <div class="price">
+        <span class="old">₹1,800</span>
+        <span class="new">₹1,199</span>
+      </div>
+      <div class="save">SAVE 33%</div>
+          <div class="btn-group">
+          <button onclick="addToCart('SG Cricket Helmet',1199,'https://www.nzcricketstore.com/cdn/shop/products/sg-t20i-pro-cricket-helmet-377914.jpg?v=1671202717')">Add to Cart</button>
+         <button class="buy" onclick="buyNow('SG Cricket Helmet',1199,'https://www.nzcricketstore.com/cdn/shop/products/sg-t20i-pro-cricket-helmet-377914.jpg?v=1671202717')">Buy Now</button>
+          </div>
+    </div>
+
+     <div class="product-card">
+      <img src="https://www.nzcricketstore.com/cdn/shop/products/sg-t20i-pro-cricket-helmet-377914.jpg?v=1671202717">
+      <h3>Cosco Ball</h3>
+      <div class="price">
+        <span class="old">₹400</span>
+        <span class="new">₹255</span>
+      </div>
+      <div class="save">SAVE 33%</div>
+          <div class="btn-group">
+          <button onclick="addToCart('Cosco Ball',255,'https://www.nzcricketstore.com/cdn/shop/products/sg-t20i-pro-cricket-helmet-377914.jpg?v=1671202717')">Add to Cart</button>
+         <button class="buy" onclick="buyNow('Cosco Ball',255,'https://www.nzcricketstore.com/cdn/shop/products/sg-t20i-pro-cricket-helmet-377914.jpg?v=1671202717')">Buy Now</button>
+          </div>
+    </div>
+
+
+
+     <div class="product-card">
+      <img src="https://imagescdn.reebok.in/img/app/product/7/772604-8892347.jpg?auto=format&w=390">
+      <h3>T-shirts</h3>
+      <div class="price">
+        <span class="old">₹800</span>
+        <span class="new">₹699</span>
+      </div>
+      <div class="save">SAVE 33%</div>
+          <div class="btn-group">
+          <button onclick="addToCart('T-shirts',699,'https://imagescdn.reebok.in/img/app/product/7/772604-8892347.jpg?auto=format&w=390')">Add to Cart</button>
+         <button class="buy" onclick="buyNow('T-shirts',699,'https://imagescdn.reebok.in/img/app/product/7/772604-8892347.jpg?auto=format&w=390')">Buy Now</button>
+          </div>
+    </div>
+
+
+     <div class="product-card">
+      <img src="https://styleunion.in/cdn/shop/files/MDB002BLACK_1.jpg?v=1740670222">
+      <h3>Gym Bag</h3>
+      <div class="price">
+        <span class="old">₹1,000</span>
+        <span class="new">₹799</span>
+      </div>
+      <div class="save">SAVE 33%</div>
+          <div class="btn-group">
+          <button onclick="addToCart('Gym Bag',799,'https://styleunion.in/cdn/shop/files/MDB002BLACK_1.jpg?v=1740670222')">Add to Cart</button>
+         <button class="buy" onclick="buyNow('Gym Bag',799,'https://styleunion.in/cdn/shop/files/MDB002BLACK_1.jpg?v=1740670222')">Buy Now</button>
+          </div>
+
+    </div>
+
+
+     <div class="product-card">
+      <img src="https://m.media-amazon.com/images/I/61UWwDZq74L.jpg">
+      <h3>Shakers</h3>
+      <div class="price">
+        <span class="old">₹250</span>
+        <span class="new">₹200</span>
+      </div>
+      <div class="save">SAVE 33%</div>
+          <div class="btn-group">
+          <button onclick="addToCart('Shakers',200,'https://m.media-amazon.com/images/I/61UWwDZq74L.jpg')">Add to Cart</button>
+         <button class="buy" onclick="buyNow('Shakers',200,'https://m.media-amazon.com/images/I/61UWwDZq74L.jpg')">Buy Now</button>
+          </div>
+    </div>
+
+    
+ 
+
+  </div>
+</div>
+
+<footer class="footer">
+
+  <div class="footer-container">
+
+    <!-- STORES -->
+    <div>
+      <h3>STORES</h3>
+      <p>M.G. Road, 1st floor,<br>Near Ghitorni Metro Stn, Delhi</p><br>
+      <p>7A Short Street, Gr. Floor,<br>Near Park St, Kolkata</p><br>
+      <p>R Deccan Mall, Gr. Floor,<br>J M Road, Pune</p><br>
+  
+    </div>
+
+    <!-- GET TO KNOW US -->
+    <div>
+      <h3>GET TO KNOW US</h3>
+      <p><a href="{% url 'about' %}">About Us</a></p>
+      <p><a href="{% url 'contact' %}">Contact Us</a></p>
+      <p><a href="{%url 'feedback' %}">Inquiry / Feedback</a></p>
+      
+    </div>
+
+    <!-- HERE TO HELP -->
+    <div>
+      <h3>HERE TO HELP</h3>
+      
+      <p><a href="#">Delivery & Charges</a></p>
+      
+      <p><a href="{% url 'FAQ' %}">FAQ's</a></p>
+      <p><a href="#">Returns Policy</a></p>
+      <p><a href="#">Track My Order</a></p>
+      <p><a href="#">Buy in Bulk</a></p>
+    </div>
+
+    <!-- NEWSLETTER -->
+    <div>
+      <h3>NEWSLETTER SIGN UP</h3>
+      <p>Get the latest deals and more</p>
+      <div class="newsletter">
+        <input type="email" placeholder="Enter your email address" required>
+        <button onclick="subscribe()">SUBSCRIBE</button>
+      </div>
+
+      <h3 style="margin-top:20px;">CONNECT WITH US</h3>
+      <div class="social">
+        <a href="https://web.whatsapp.com/"><i class="fa-brands fa-whatsapp" style="color: #63E6BE;"></i></a>
+        <a href="https://www.instagram.com/"><i class="fa-brands fa-instagram" style="color: #fb0e0e;"></i></a>
+        <a href="https://x.com/"><i class="fa-brands fa-twitter" style="color: #74C0FC;"></i></a>
+        <a href="https://www.google.com/aclk?sa=L&ai=DChsSEwjGm7zJ3JqSAxX-pWYCHTJCEyYYACICCAEQABoCc20&ae=2&co=1&ase=2&gclid=CjwKCAiA7LzLBhAgEiwAjMWzCGFWgU8MKIT3F3TmwJDT8SUvAXy_LjFUJGB1rDkL-f9SwAL5DEvjDhoCsCkQAvD_BwE&cid=CAASuwHkaApN4qaiXzx8pjAW3hRQ0afs6b1e2_FekZp53_PlwK5Uap-hLQnWC_Vg5w9V5IqxoJH4OX34VHmN-V1hXQpJqzLvpux8LTfDzJKttm1WCnjTHC1mHOu-Mdn3UStSoJdGtqGhv2ZcyfAt5nHUep78B9WmQmUocEhafSrD3ox3fx_g3etcmLxo6FW29bX1_6Xka3YqpQ3g56LZw1BhnTMEiR1gme57mY3w8peUAG9Rekqpbr6LQV_EpvIT&cce=2&category=acrcp_v1_71&sig=AOD64_0nupwpTVWDQHBRt84iTxUiufebwQ&q&nis=4&adurl&ved=2ahUKEwjEnLbJ3JqSAxVhxTgGHdOYDskQ0Qx6BAgNEAE"><i class="fa-brands fa-square-linkedin" style="color: #74C0FC;"></i></a>
+      
+      </div>
+
+      <p><strong>ONLINE CUSTOMER SERVICE:</strong> +91 9555461555</p>
+      
+    </div>
+
+  </div>
+
+  <!-- Bottom bar -->
+    <div class="footer-bottom">
+    © 2026 Sports Galaxy | All Rights Reserved
+  </div>
+
+</footer>
+  
+
+  <script>
+    const images = [
+      "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=1400&q=80",
+      "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhJKH90Ipz_zdrSxcTW-lCQV9UBE_kjvKQ9Lm47cqahFtnY3QCeixibnlKn0JM0qSZlnfhEVrhe9IOEymIqmUvXPpvkzlw6oRxS-t6yz7zyo2xBzSKTWYZAH_9VCQw8zN-HQarhSW_QKyPv/s1600/3843079-sports.jpg",
+      "https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=1400&q=80",
+      "https://images.unsplash.com/photo-1521412644187-c49fa049e84d?auto=format&fit=crop&w=1400&q=80"
+    ];
+
+    let i = 0;
+    const slider = document.getElementById('sliderImage');
+
+    function nextSlide() {
+      i = (i + 1) % images.length;
+      slider.src = images[i];
+    }
+
+    function prevSlide() {
+      i = (i - 1 + images.length) % images.length;
+      slider.src = images[i];
+    }
+    setInterval(nextSlide, 4000);
+
+function addToCart(name, price, img) {
+
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+  let found = cart.find(p => p.name === name);
+  if(found) found.qty++;
+  else cart.push({name, price, img, qty:1});
+
+  localStorage.setItem("cart", JSON.stringify(cart));
+  alert("Added to cart!");
+}
+
+function buyNow(name, price, img){
+  addToCart(name, price, img);
+  window.location.href = "{% url 'cart' %}";
+}
+
+function subscribe(){
+  alert("Thank you for subscribing!");
+}
+
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+
+menuToggle.addEventListener("click", () => {
+  navLinks.classList.toggle("active");
+});
+
+
+  </script>
+
+</body>
+</html>

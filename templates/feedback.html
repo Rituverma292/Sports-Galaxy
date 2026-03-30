@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feedback</title>
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Segoe UI', sans-serif;
+}
+
+body{
+  background:#8ec6fe;
+}
+
+/* MAIN */
+.main{
+  margin-left:100px;
+  padding:80px;
+}
+
+/* CARD */
+.form-box{
+  background:#fff;
+  width:420px;
+  padding:45px;
+  border-radius:12px;
+  box-shadow:0 4px 15px rgba(0,0,0,0.1);
+  margin:auto;
+}
+
+/* TITLE */
+.form-box h2{
+  text-align:center;
+  margin-bottom:20px;
+  color:#2c3e50;
+}
+
+/* LABEL */
+label{
+  font-size:14px;
+  font-weight:600;
+  color:#2c3e50;
+}
+
+/* TEXTAREA */
+textarea{
+  width:100%;
+  height:100px;
+  padding:12px;
+  margin-top:5px;
+  border:1px solid #ccc;
+  border-radius:8px;
+  resize:none;
+  outline:none;
+}
+
+textarea:focus{
+  border-color:#3498db;
+}
+
+/* INPUT */
+input{
+  width:100%;
+  padding:12px;
+  margin-top:10px;
+  border:1px solid #ccc;
+  border-radius:8px;
+  outline:none;
+}
+
+input:focus{
+  border-color:#3498db;
+}
+
+/* BUTTON */
+button{
+  width:100%;
+  padding:12px;
+  margin-top:15px;
+  border:none;
+  border-radius:8px;
+  background:#3498db;
+  color:#fff;
+  font-size:16px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+button:hover{
+  background:#2980b9;
+}
+
+/* STAR RATING (extra attractive) */
+.stars{
+  margin-top:10px;
+  display:flex;
+  gap:5px;
+}
+
+.stars i{
+  font-size:20px;
+  color:#ccc;
+  cursor:pointer;
+}
+
+.stars i.active{
+  color:#f1c40f;
+}
+</style>
+
+</head>
+
+<body>
+
+
+{% include 'header.html' %}
+<div class="main">
+
+<div class="form-box">
+<h2><i class="fa fa-comment"></i> Give Feedback</h2>
+
+<form method="POST">
+{% csrf_token %}
+
+<label>Your Feedback</label>
+<textarea name="comment" placeholder="Write your feedback..." required></textarea>
+
+<label>Rating (1–5)</label>
+<input type="number" name="rating" min="1" max="5" placeholder="Enter rating" required>
+
+<button type="submit"><i class="fa fa-paper-plane"></i> Submit</button>
+
+</form>
+</div>
+
+</div>
+
+</body>
+</html>

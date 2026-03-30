@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manage Products</title>
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Times New Roman', Times, serif;
+}
+
+body{
+  display:flex;
+  background:#eef2f7;
+}
+
+/* CONTAINER */
+.container{
+  max-width:1100px;
+  margin:40px auto;
+  padding:20px;
+}
+
+/* HEADER */
+.header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:20px;
+  margin: 20px;
+}
+
+.header h2{
+  color:#2c3e50;
+}
+
+/* ADD BUTTON */
+.add-btn{
+  background:#27ae60;
+  color:#fff;
+  padding:10px 15px;
+  border:none;
+  border-radius:8px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.add-btn:hover{
+  background:#219150;
+}
+
+/* TABLE */
+table{
+  width:1000px;
+  margin: 20px;
+  border-collapse:collapse;
+  background:#fff;
+  border-radius:10px;
+  overflow:hidden;
+  box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+
+thead{
+  background:#2c3e50;
+  color:#fff;
+}
+
+th, td{
+  padding:12px;
+  text-align:center;
+}
+
+tbody tr{
+  border-bottom:1px solid #ddd;
+  transition:0.2s;
+}
+
+tbody tr:hover{
+  background:#f1f1f1;
+}
+
+/* ACTION BUTTONS */
+.btn{
+  padding:6px 10px;
+  border:none;
+  border-radius:6px;
+  cursor:pointer;
+  font-size:14px;
+}
+
+.edit{
+  background:#3498db;
+  color:#fff;
+}
+
+.delete{
+  background:#e74c3c;
+  color:#fff;
+}
+
+.edit:hover{
+  background:#2980b9;
+}
+
+.delete:hover{
+  background:#c0392b;
+}
+</style>
+
+</head>
+
+<body>
+  {% include 'asidebar.html' %}
+  
+  <div class="container">
+
+  <div class="header">
+    <h2><i class="fa fa-box"></i> Manage Products</h2>
+
+    <!-- ✅ Add Product Link FIX -->
+    <a href="{% url 'add-products' %}"><button class="add-btn"><i class="fa fa-plus"></i> Add Product</button></a>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Price</th>
+        <th>Category</th>
+        <th>Stock</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      {% for p in products %}
+      <tr>
+        <td>{{p.product_id}}</td>
+        <td>{{p.product_name}}</td>
+        <td>₹{{p.price}}</td>
+        <td>{{p.category}}</td>
+        <td>{{p.stock}}</td>
+<td>
+
+<!---Edit button-->
+<a href="{% url 'edit-product' p.product_id %}"><button class="btn edit">Edit</button></a>
+
+<!---delete button-->
+<a href="{% url 'delete-product' p.product_id %}"
+   onclick="return confirm('Delete this product?')">
+  <button class="btn delete">Delete</button>
+</a>
+</td>
+
+</tr>
+      {% endfor %}
+    </tbody>
+
+  </table>
+
+</div>
+
+</body>
+</html>

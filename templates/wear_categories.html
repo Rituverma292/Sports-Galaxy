@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>clothes</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: Arial, sans-serif;
+        background: #ffffff;
+    }
+
+    .section {
+        padding: 20px 30px;
+        position: relative;
+    }
+
+    .section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 15px;
+    }
+
+    .section-header h2 {
+        font-size: 22px;
+        font-weight: 600;
+    }
+
+    .carousel-container {
+        position: relative;
+    }
+
+    .product-row {
+        display: flex;
+        gap: 20px;
+        overflow-x: auto;
+        scroll-behavior: smooth;
+    }
+
+    .product-row::-webkit-scrollbar {
+        display: none;
+    }
+
+    .product-card {
+        
+        min-width: 220px;
+        max-width: 220px;
+        flex-shrink: 0;
+    }
+
+    .product-card img {
+        width: 100%;
+        height: 300px;
+        object-fit: contain;
+    }
+
+    .product-title {
+        font-size: 14px;
+        margin: 8px 0;
+        color: #007185;
+        line-height: 1.3;
+    }
+
+    .rating {
+        color: #ffa41c;
+        font-size: 14px;
+    }
+
+    .rating span {
+        color: #555;
+        font-size: 12px;
+        margin-left: 4px;
+    }
+
+    .badge {
+        display: inline-block;
+        background: #cc0c39;
+        color: #fff;
+        font-size: 12px;
+        padding: 4px 6px;
+        border-radius: 3px;
+        margin: 5px 0;
+    }
+
+    .price {
+        font-size: 18px;
+        font-weight: bold;
+    }
+
+    .mrp {
+        font-size: 12px;
+        color: #565959;
+        text-decoration: line-through;
+        margin-left: 5px;
+    }
+
+    .delivery {
+        font-size: 12px;
+        margin-top: 4px;
+    }
+
+    .free {
+        font-weight: bold;
+    }
+
+    .arrow {
+        position: absolute;
+        top: 40%;
+        background: #fff;
+        border: 1px solid #ccc;
+        padding: 10px 14px;
+        cursor: pointer;
+        font-size: 22px;
+        z-index: 10;
+        border-radius: 6px;
+        user-select: none;
+    }
+
+    .arrow.left {
+        left: -15px;
+    }
+
+    .arrow.right {
+        right: -15px;
+    }
+    .product-card:hover{
+        transform: translateY(-10px);
+    }
+
+    
+     .products{
+  padding:20px 80px 60px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:25px;
+}
+
+.product-card{
+  background:white;
+  border-radius:18px;
+  padding:15px;
+  box-shadow:0 8px 20px rgba(0,0,0,0.06);
+  transition:0.3s;
+}
+
+.product-card:hover{
+  transform:translateY(-5px);
+}
+
+.product-card img{
+  width:100%;
+  height:180px;
+  object-fit:cover;
+  border-radius:14px;
+}
+
+.product-card h3{
+  font-size:15px;
+  margin:12px 0 6px;
+  color:#111827;
+}
+
+.price{
+  color:#ef4444;
+  font-weight:600;
+  margin-bottom:10px;
+}
+
+.btn-group{
+  display:flex;
+  gap:10px;
+}
+
+.btn-group button{
+  flex:1;
+  padding:9px;
+  border:none;
+  border-radius:8px;
+  font-size:13px;
+  cursor:pointer;
+}
+
+.cart-btn{
+  background:#111827;
+  color:white;
+}
+
+.cart-btn:hover{
+  background:#000;
+}
+
+.buy-btn{
+  background:#ef4444;
+  color:white;
+}
+
+.buy-btn:hover{
+  background:#dc2626;
+}
+
+/* ===== Responsive ===== */
+@media(max-width:768px){
+  .navbar, .products, .page-title{
+    padding-left:20px;
+    padding-right:20px;
+  }
+}
+
+.page-title{
+  padding:20px;
+}
+
+.page-title h2{
+  font-size:28px;
+  color:#111827;
+}
+
+.page-title h4{
+  font-size:20px;
+  color:#111827;
+}
+
+
+</style>
+</head>
+
+<body>
+
+     {% include 'header.html' %}
+
+<section class="section">
+
+     <div class="page-title">
+  <h2>Sports Wear</h2>
+</div>
+    
+
+    <div class="carousel-container">
+        <div class="arrow left" onclick="scrollPrev()">&#8249;</div>
+        <div class="arrow right" onclick="scrollNext()">&#8250;</div>
+
+        <div class="product-row" id="slider">
+
+            <!-- Product Cards -->
+            <div class="product-card">
+                <img src="https://iciw.centracdn.net/client/dynamic/images/10943_e140c5b694-12001-008-1-1350x0.jpg">
+                <div class="product-title">Stride Sleeveless T-shirt</div>
+                <div class="rating">★★★★☆ <span>4,762</span></div>
+                <div class="badge">76% off</div>
+                <div class="price">₹229 <span class="mrp">₹2,999</span></div>
+                <div class="delivery">Get it by <b>Thursday</b></div>
+                <div class="delivery free">FREE Delivery</div>
+            </div>
+
+            <div class="product-card">
+                <img src="https://m.media-amazon.com/images/I/71nz0VNZsTL.jpg">
+                <div class="product-title">AUSK MEN VEST</div>
+                <div class="rating">★★★★☆ <span>745</span></div>
+                <div class="badge">75% off</div>
+                <div class="price">₹359 <span class="mrp">₹2,999</span></div>
+                <div class="delivery">Get it by <b>Saturday</b></div>
+                <div class="delivery free">FREE Delivery</div>
+            </div>
+
+            <div class="product-card">
+                <img src="https://m.media-amazon.com/images/I/41jQwylxjRL._AC_UY1100_.jpg">
+                <div class="product-title">Gymx Men's T-shirts</div>
+                <div class="rating">★★★★☆ <span>454</span></div>
+                <div class="price">₹439</div>
+                <div class="delivery">Get it by <b>Saturday</b></div>
+                <div class="delivery free">FREE Delivery</div>
+            </div>
+
+            <div class="product-card">
+                <img src="https://m.media-amazon.com/images/I/71PTLdQ6DqL._AC_UY1100_.jpg">
+                <div class="product-title">Women's Polyester Sports T-shirt</div>
+                <div class="rating">★★★★☆ <span>720</span></div>
+                <div class="price">₹454</div>
+                <div class="delivery">Get it by <b>Thursday</b></div>
+                <div class="delivery free">FREE Delivery</div>
+            </div>
+
+            <div class="product-card">
+                <img src="https://m.media-amazon.com/images/I/91xjMFNipAL._AC_UY1100_.jpg">
+                <div class="product-title">LAPPen Women's Tank Top</div>
+                <div class="rating">★★★★☆ <span>1,828</span></div>
+                <div class="badge">76% off</div>
+                <div class="price">₹229 <span class="mrp">₹999</span></div>
+                <div class="delivery">Get it by <b>Thursday</b></div>
+                <div class="delivery free">FREE Delivery</div>
+            </div>
+
+            <div class="product-card">
+                <img src="https://5.imimg.com/data5/SELLER/Default/2022/6/SI/PT/KP/152931699/women-red-sport-and-gym-track-suit-500x500.jpg">
+                <div class="product-title">Cotton Tracksuit Womens</div>
+                <div class="rating">★★★★☆ <span>1,828</span></div>
+                <div class="badge">76% off</div>
+                <div class="price">₹999 <span class="mrp">₹2,999</span></div>
+                <div class="delivery">Get it by <b>Thursday</b></div>
+                <div class="delivery free">FREE Delivery</div>
+            </div>
+
+            <div class="product-card">
+                <img src="https://5.imimg.com/data5/KD/XP/MY-9207756/colored-sport-wear-500x500.jpg">
+                <div class="product-title">Yellow And Black Mens Football Jersey Set</div>
+                <div class="rating">★★★★☆ <span>1,828</span></div>
+                <div class="badge">76% off</div>
+                <div class="price">₹829 <span class="mrp">₹2,999</span></div>
+                <div class="delivery">Get it by <b>Thursday</b></div>
+                <div class="delivery free">FREE Delivery</div>
+            </div>
+
+            <div class="product-card">
+                <img src="https://i.pinimg.com/736x/d1/50/a2/d150a2b4521ecda6f9c05f527e9105f7.jpg">
+                <div class="product-title">Styling Girls Football Shirts</div>
+                <div class="rating">★★★★☆ <span>1,828</span></div>
+                <div class="badge">76% off</div>
+                <div class="price">₹529 <span class="mrp">₹2,999</span></div>
+                <div class="delivery">Get it by <b>Thursday</b></div>
+                <div class="delivery free">FREE Delivery</div>
+            </div>
+
+            <div class="product-card">
+                <img src="https://5.imimg.com/data5/SELLER/Default/2025/4/506590182/SM/CO/JN/187130216/badminton-dress-girl-500x500.png">
+                <div class="product-title">Polyester Running & Training Badminton</div>
+                <div class="rating">★★★★☆ <span>1,828</span></div>
+                <div class="badge">76% off</div>
+                <div class="price">₹929 <span class="mrp">₹2,999</span></div>
+                <div class="delivery">Get it by <b>Thursday</b></div>
+                <div class="delivery free">FREE Delivery</div>
+            </div>
+
+            <div class="product-card">
+                <img src="https://www.slamin.com.au/wp-content/uploads/2023/12/outfit.jpg">
+                <div class="product-title">Tennis Clothes</div>
+                <div class="rating">★★★★☆ <span>1,828</span></div>
+                <div class="badge">76% off</div>
+                <div class="price">₹729 <span class="mrp">₹2,999</span></div>
+                <div class="delivery">Get it by <b>Thursday</b></div>
+                <div class="delivery free">FREE Delivery</div>
+            </div>
+
+            <div class="product-card">
+                <img src="https://prokicksports.com/cdn/shop/products/PREMIUM2fsA.jpg?v=1655709096">
+                <div class="product-title">SG Premium 20 full sleeve shirts</div>
+                <div class="rating">★★★★☆ <span>1,828</span></div>
+                <div class="badge">76% off</div>
+                <div class="price">₹430 <span class="mrp">₹999</span></div>
+                <div class="delivery">Get it by <b>Thursday</b></div>
+                <div class="delivery free">FREE Delivery</div>
+            </div>
+
+            <div class="product-card">
+                <img src="https://i.pinimg.com/564x/65/a6/e3/65a6e396536e1c212631f6373b405875.jpg">
+                <div class="product-title">Golf Dress Ladies </div>
+                <div class="rating">★★★★☆ <span>1,828</span></div>
+                <div class="badge">76% off</div>
+                <div class="price">₹550 <span class="mrp">₹1,999</span></div>
+                <div class="delivery">Get it by <b>Thursday</b></div>
+                <div class="delivery free">FREE Delivery</div>
+            </div>
+        </div>
+    </div>
+     <div class="page-title">
+  <h4>See More</h4>
+</div>
+    
+<div class="products">
+
+  <div class="product-card">
+    <img src="https://i.pinimg.com/originals/93/ea/7e/93ea7e556f20da3fd7e2b2d6f083062b.jpg" alt="Clothes">
+    <h3>T-shirts</h3>
+    <div class="price">₹399</div>
+    <div class="btn-group">
+      <button class="cart-btn" onclick="addToCart('T-shirt',399,'https://i.pinimg.com/originals/93/ea/7e/93ea7e556f20da3fd7e2b2d6f083062b.jpg')">Add to Cart</button>
+      <button class="buy-btn" onclick="buyNow('T-shirt',399,'https://i.pinimg.com/originals/93/ea/7e/93ea7e556f20da3fd7e2b2d6f083062b.jpg')">Buy Now</button>
+    </div>
+  </div>
+
+  <div class="product-card">
+    <img src="https://i.pinimg.com/originals/6d/34/36/6d3436bc0a158a9ee12ce1c2b5dd740e.jpg" alt="jogger">
+    <h3>Track Pant/jogger</h3>
+    <div class="price">₹499</div>
+    <div class="btn-group">
+      <button class="cart-btn" onclick="addToCart('Track Pant /jogger',499,'https://i.pinimg.com/originals/6d/34/36/6d3436bc0a158a9ee12ce1c2b5dd740e.jpg')">Add to Cart</button>
+      <button class="buy-btn" onclick="buyNow('Track Pant /jogger',499,'https://i.pinimg.com/originals/6d/34/36/6d3436bc0a158a9ee12ce1c2b5dd740e.jpg')">Buy Now</button>
+    </div>
+  </div>
+
+  <div class="product-card">
+    <img src="https://www.sportsdirect.com/images/imgzoom/53/53101202_xxl.jpg" alt="Sweatshirts">
+    <h3>Sports Hoodies & Sweatshirts</h3>
+    <div class="price">₹699</div>
+    <div class="btn-group">
+      <button class="cart-btn" onclick="addToCart('Sports Hoodies & Sweatshirts',699,'https://www.sportsdirect.com/images/imgzoom/53/53101202_xxl.jpg')">Add to Cart</button>
+      <button class="buy-btn" onclick="buyNow('Sports Hoodies & Sweatshirts',699,'https://www.sportsdirect.com/images/imgzoom/53/53101202_xxl.jpg')">Buy Now</button>
+    </div>
+  </div>
+
+  <div class="product-card">
+    <img src="https://static.nike.com/a/images/t_web_pw_592_v2/f_auto/hkyn0aqd20fhe7b4xsdb/U+NK+MULTIPLIER+CREW+2PR+CUSH.png" alt="Socks">
+    <h3>Sports Socks</h3>
+    <div class="price">₹99</div>
+    <div class="btn-group">
+      <button class="cart-btn" onclick="addToCart('Sports Socks',99,'https://static.nike.com/a/images/t_web_pw_592_v2/f_auto/hkyn0aqd20fhe7b4xsdb/U+NK+MULTIPLIER+CREW+2PR+CUSH.png')">Add to Cart</button>
+      <button class="buy-btn" onclick="buyNow('Sports Socks',99,'https://static.nike.com/a/images/t_web_pw_592_v2/f_auto/hkyn0aqd20fhe7b4xsdb/U+NK+MULTIPLIER+CREW+2PR+CUSH.png')">Buy Now</button>
+    </div>
+  </div>
+
+  <div class="product-card">
+    <img src="https://i5.walmartimages.com/seo/Caqnni-Mens-Windbreaker-Jackets-Lightweight-Men-s-Windbreaker-Breathable-Hooded-Jacket-for-Outdoors-Commutes-Black-XL_4446613a-fe0a-4cb2-907a-70f74fa7f079.3c227a0a259c0e6163bf1280e57ada3f.jpeg" alt="Knee Support">
+    <h3>Windbreaker Jackets</h3>
+    <div class="price">₹549</div>
+    <div class="btn-group">
+      <button class="cart-btn" onclick="addToCart('Windbraker Jackets',549,'https://i5.walmartimages.com/seo/Caqnni-Mens-Windbreaker-Jackets-Lightweight-Men-s-Windbreaker-Breathable-Hooded-Jacket-for-Outdoors-Commutes-Black-XL_4446613a-fe0a-4cb2-907a-70f74fa7f079.3c227a0a259c0e6163bf1280e57ada3f.jpeg')">Add to Cart</button>
+      <button class="buy-btn" onclick="buyNow('Windbraker Jackets',549,'https://i5.walmartimages.com/seo/Caqnni-Mens-Windbreaker-Jackets-Lightweight-Men-s-Windbreaker-Breathable-Hooded-Jacket-for-Outdoors-Commutes-Black-XL_4446613a-fe0a-4cb2-907a-70f74fa7f079.3c227a0a259c0e6163bf1280e57ada3f.jpeg')">Buy Now</button>
+    </div>
+  </div>
+
+  <div class="product-card">
+    <img src="https://www.soccergarage.com/images/T/Picture1-2194.jpg" alt="jerseys">
+    <h3>Goalkeeper Jerseys</h3>
+    <div class="price">₹699</div>
+    <div class="btn-group">
+      <button class="cart-btn" onclick="addToCart('GoalKeeper Jerseys',699,'https://www.soccergarage.com/images/T/Picture1-2194.jpg')">Add to Cart</button>
+      <button class="buy-btn" onclick="addToCart('GoalKeeper Jerseys',699,'https://www.soccergarage.com/images/T/Picture1-2194.jpg')">Buy Now</button>
+    </div>
+  </div>
+
+   <div class="product-card">
+    <img src="https://active-performance.co.uk/cdn/shop/files/image_ce731c5e-5557-4c96-b79b-ca5740d797a5.jpg?v=1687785579" alt="Tees">
+    <h3>Reflective Running Tees</h3>
+    <div class="price">₹499</div>
+    <div class="btn-group">
+      <button class="cart-btn" onclick="addToCart('Reflective Running Tees',499,'https://active-performance.co.uk/cdn/shop/files/image_ce731c5e-5557-4c96-b79b-ca5740d797a5.jpg?v=1687785579')">Add to Cart</button>
+      <button class="buy-btn" onclick="addToCart('Reflective Running Tees',499,'https://active-performance.co.uk/cdn/shop/files/image_ce731c5e-5557-4c96-b79b-ca5740d797a5.jpg?v=1687785579')">Buy Now</button>
+    </div>
+  </div>
+
+   <div class="product-card">
+    <img src="https://5.imimg.com/data5/SA/TL/MY-1756364/football-clothes.jpg" alt="clothes">
+    <h3>Football Clothes</h3>
+    <div class="price">₹499</div>
+    <div class="btn-group">
+      <button class="cart-btn" onclick="addToCart('Football Clothes',499,'https://5.imimg.com/data5/SA/TL/MY-1756364/football-clothes.jpg')">Add to Cart</button>
+      <button class="buy-btn" onclick="buyNow('Football Clothes',499,'https://5.imimg.com/data5/SA/TL/MY-1756364/football-clothes.jpg')">Buy Now</button>
+    </div>
+  </div>
+
+   <div class="product-card">
+    <img src="https://footballkits.co/wp-content/uploads/2023/04/Umbro-Total-Training-Knitted-Jacket-TW-Royal.jpg" alt="Training wear">
+    <h3>Training wear</h3>
+    <div class="price">₹299</div>
+    <div class="btn-group">
+      <button class="cart-btn" onclick="addToCart('Training wear',299,'https://footballkits.co/wp-content/uploads/2023/04/Umbro-Total-Training-Knitted-Jacket-TW-Royal.jpg')">Add to Cart</button>
+      <button class="buy-btn" onclick="buyNow('Training wear',299,'https://footballkits.co/wp-content/uploads/2023/04/Umbro-Total-Training-Knitted-Jacket-TW-Royal.jpg')">Buy Now</button>
+    </div>
+  </div>
+
+   <div class="product-card">
+    <img src="https://i.pinimg.com/originals/91/cd/12/91cd1255d78a73fc5a3702bd242aa748.png" alt="wear">
+    <h3>Casual ActiveWear</h3>
+    <div class="price">₹899</div>
+    <div class="btn-group">
+      <button class="cart-btn" onclick="addToCart('Casual ActiveWear',899,'https://i.pinimg.com/originals/91/cd/12/91cd1255d78a73fc5a3702bd242aa748.png')">Add to Cart</button>
+      <button class="buy-btn" onclick="buyNow('Casual ActiveWear',899,'https://i.pinimg.com/originals/91/cd/12/91cd1255d78a73fc5a3702bd242aa748.png')">Buy Now</button>
+    </div>
+  </div>
+
+ 
+
+</div>
+</section>
+
+<script>
+    const slider = document.getElementById("slider");
+    const card = document.querySelector(".product-card");
+    const gap = 20;
+    const scrollAmount = card.offsetWidth + gap;
+
+    function scrollNext() {
+        slider.scrollBy({ left: scrollAmount, behavior: "smooth" });
+    }
+
+    function scrollPrev() {
+        slider.scrollBy({ left: -scrollAmount, behavior: "smooth" });
+    }
+    function addToCart(product){
+  alert(product + " added to cart successfully!");
+}
+
+function addToCart(name, price, img){
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+  let existing = cart.find(item => item.name === name);
+
+  if(existing){
+    existing.qty += 1;
+  } else {
+    cart.push({
+      name: name,
+      price: price,
+      img: img,
+      qty: 1
+    });
+  }
+
+  localStorage.setItem("cart", JSON.stringify(cart));
+  alert(name + " added to cart!");
+}
+
+function buyNow(name, price, img){
+  addToCart(name, price, img);
+  window.location.href = "{% url 'cart' %}";
+}
+
+    
+</script>
+
+</body>
+</html>

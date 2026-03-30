@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>All Orders</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Times New Roman', Times, serif;
+}
+
+body{
+    background:#f1f5f9;
+}
+
+.main{
+    margin-left:250px;
+    padding:30px;
+}
+
+.heading{
+    font-size:26px;
+    font-weight:bold;
+    color:#243b55;
+    margin-bottom:25px;
+}
+
+.table-box{
+    background:#fff;
+    border-radius:18px;
+    box-shadow:0 8px 22px rgba(0,0,0,0.08);
+    overflow:hidden;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    table-layout:fixed;
+}
+
+thead{
+    background:#2f4358;
+    color:#fff;
+}
+
+th, td{
+    padding:16px 12px;
+    text-align:center;
+    vertical-align:middle;
+    word-wrap:break-word;
+}
+
+tbody tr{
+    border-bottom:1px solid #e5e7eb;
+}
+
+tbody tr:last-child{
+    border-bottom:none;
+}
+
+tbody tr:hover{
+    background:#f8fafc;
+}
+
+th:nth-child(1), td:nth-child(1){
+    width:7%;
+}
+
+th:nth-child(2), td:nth-child(2){
+    width:34%;
+}
+
+th:nth-child(3), td:nth-child(3){
+    width:20%;
+}
+
+th:nth-child(4), td:nth-child(4){
+    width:12%;
+}
+
+th:nth-child(5), td:nth-child(5){
+    width:9%;
+}
+
+th:nth-child(6), td:nth-child(6){
+    width:10%;
+}
+
+th:nth-child(7), td:nth-child(7){
+    width:8%;
+}
+
+.status{
+    display:inline-block;
+    padding:7px 16px;
+    border-radius:20px;
+    font-size:14px;
+    font-weight:600;
+    min-width:95px;
+}
+
+.placed{
+    background:#dbeafe;
+    color:#1d4ed8;
+}
+
+.packed{
+    background:#fef3c7;
+    color:#b45309;
+}
+
+.shipped{
+    background:#e9d5ff;
+    color:#7e22ce;
+}
+
+.delivered{
+    background:#d1fae5;
+    color:#065f46;
+}
+
+.cancelled{
+    background:#fee2e2;
+    color:#991b1b;
+}
+
+.track-btn{
+    display:inline-block;
+    text-decoration:none;
+    background:#2563eb;
+    color:white;
+    padding:8px 14px;
+    border-radius:8px;
+    font-size:14px;
+    transition:0.3s;
+}
+
+.track-btn:hover{
+    background:#1d4ed8;
+}
+
+.empty{
+    text-align:center;
+    padding:30px;
+    color:#64748b;
+    font-size:18px;
+}
+
+@media(max-width:992px){
+    .main{
+        margin-left:0;
+        padding:20px;
+    }
+
+    .table-box{
+        overflow-x:auto;
+    }
+
+    table{
+        min-width:1000px;
+    }
+}
+</style>
+</head>
+<body>
+
+{% include 'sidebar.html' %}
+
+<div class="main">
+    <div class="heading">🛒 All Orders</div>
+
+    <div class="table-box">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Product</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>User ID</th>
+                    <th>Total</th>
+                    <th>Track</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for o in orders %}
+                <tr>
+                    <td>{{ o.id }}</td>
+                    <td>{{ o.product_name }}</td>
+                    <td>{{ o.date }}</td>
+
+                    <td>
+                        {% if o.status == "Placed" %}
+                            <span class="status placed">Placed</span>
+                        {% elif o.status == "Packed" %}
+                            <span class="status packed">Packed</span>
+                        {% elif o.status == "Shipped" %}
+                            <span class="status shipped">Shipped</span>
+                        {% elif o.status == "Delivered" %}
+                            <span class="status delivered">Delivered</span>
+                        {% else %}
+                            <span class="status cancelled">Cancelled</span>
+                        {% endif %}
+                    </td>
+
+                    <td>{{ o.user_id }}</td>
+                    <td>₹{{ o.total_amount }}</td>
+
+                    <td>
+                        {% if o.id %}
+                            <a href="{% url 'order_tracking' o.id %}" class="track-btn">Track</a>
+                        {% else %}
+                            <span>N/A</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="7" class="empty">No orders found</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+</body>
+</html>

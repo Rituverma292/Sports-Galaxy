@@ -1,0 +1,259 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Cycling Products</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+
+body{
+  background:#f8f9fc;
+}
+
+/* ===== Heading ===== */
+.page-title{
+  padding:40px 80px 10px;
+}
+
+.page-title h2{
+  font-size:28px;
+  color:#111827;
+}
+
+/* ===== Products Grid ===== */
+.products{
+  padding:20px 80px 60px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:25px;
+}
+
+.product-card{
+  background:white;
+  border-radius:18px;
+  padding:15px;
+  box-shadow:0 8px 20px rgba(0,0,0,0.06);
+  transition:0.3s;
+}
+
+.product-card:hover{
+  transform:translateY(-5px);
+}
+
+.product-card img{
+  width:100%;
+  height:180px;
+  object-fit:cover;
+  border-radius:14px;
+}
+
+.product-card h3{
+  font-size:15px;
+  margin:12px 0 6px;
+  color:#111827;
+}
+
+.price{
+  color:#ef4444;
+  font-weight:600;
+  margin-bottom:10px;
+}
+
+.btn-group{
+  display:flex;
+  gap:10px;
+}
+
+.btn-group button{
+  flex:1;
+  padding:9px;
+  border:none;
+  border-radius:8px;
+  font-size:13px;
+  cursor:pointer;
+}
+
+.cart-btn{
+  background:#111827;
+  color:white;
+}
+
+.cart-btn:hover{
+  background:#000;
+}
+
+
+
+/* ===== Responsive ===== */
+@media(max-width:768px){
+  .navbar, .products, .page-title{
+    padding-left:20px;
+    padding-right:20px;
+  }
+}
+.btn-group .buy{
+  background:#e63946;
+   color:white;
+}
+   .buy:hover{
+  background:#dc2626;
+}
+
+</style>
+</head>
+<body>
+
+{% include 'header.html' %}
+<!-- Page Heading -->
+<div class="page-title">
+  <h2>Cycling Equipment</h2>
+</div>
+
+<!-- Products -->
+<div class="products">
+
+  <div class="product-card">
+    <img src="https://images.dickssportinggoods.com/is/image/dkscdn/15NISANSHKPBL14XXRMB_Gray_Red_is" alt="Cycle">
+    <h3>Mountain Bicycle</h3>
+    <div class="price">₹12,999</div>
+    <div class="btn-group">
+    <button class="cart-btn" onclick="addToCart('Mountain Bicycle',12999,'https://images.dickssportinggoods.com/is/image/dkscdn/15NISANSHKPBL14XXRMB_Gray_Red_is')">Add to Cart</button>
+    <button class="buy" onclick="buyNow('Moutain Bicycle',12999,'https://images.dickssportinggoods.com/is/image/dkscdn/15NISANSHKPBL14XXRMB_Gray_Red_is')">Buy Now</button>
+    
+      
+
+    </div>
+  </div>
+
+  <div class="product-card">
+    <img src="https://contents.mediadecathlon.com/p2228527/7583c9cc014eeea04800fdac6eb22d65b9cbe6405f5874dac4f9d72b6bf73903/mountain-bike-helmet-expl-500-black.jpg" alt="Helmet">
+    <h3>Cycling Helmet</h3>
+    <div class="price">₹1,499</div>
+    <div class="btn-group">
+      <button class="cart-btn" onclick="addToCart('Cycling Helmet',1499,'https://contents.mediadecathlon.com/p2228527/7583c9cc014eeea04800fdac6eb22d65b9cbe6405f5874dac4f9d72b6bf73903/mountain-bike-helmet-expl-500-black.jpg')">Add to Cart</button>
+    <button class="buy" onclick="buyNow('Cycling Helmet',1499,'https://contents.mediadecathlon.com/p2228527/7583c9cc014eeea04800fdac6eb22d65b9cbe6405f5874dac4f9d72b6bf73903/mountain-bike-helmet-expl-500-black.jpg')">Buy Now</button>
+    
+      
+    </div>
+  </div>
+
+  <div class="product-card">
+    <img src="https://m.media-amazon.com/images/I/71elEn5ilFL._AC_.jpg" alt="Gloves">
+    <h3>Cycling Gloves</h3>
+    <div class="price">₹499</div>
+    <div class="btn-group">
+      <button class="cart-btn" onclick="addToCart('Cycling Gloves',499,'https://m.media-amazon.com/images/I/71elEn5ilFL._AC_.jpg')">Add to Cart</button>
+      <button class="buy" onclick="buyNow('Cycling Gloves',499,'https://m.media-amazon.com/images/I/71elEn5ilFL._AC_.jpg')">Buy Now</button>
+    </div>
+  </div>
+
+  <div class="product-card">
+    <img src="https://resourceboy.com/wp-content/uploads/2023/12/5-mockups-of-sport-bottle-in-different-sights-1.jpg" alt="Bottle">
+    <h3>Sports Water Bottle</h3>
+    <div class="price">₹299</div>
+    <div class="btn-group">
+      <button class="cart-btn" onclick="addToCart('Water Bottle',299,'https://resourceboy.com/wp-content/uploads/2023/12/5-mockups-of-sport-bottle-in-different-sights-1.jpg')">Add to Cart</button>
+      <button class="buy" onclick="buyNow('Water Bottle',299,'https://resourceboy.com/wp-content/uploads/2023/12/5-mockups-of-sport-bottle-in-different-sights-1.jpg')">Buy Now</button>
+    </div>
+  </div>
+
+  <div class="product-card">
+    <img src="https://m.media-amazon.com/images/I/51hzSC+9wVL._SX679_.jpg" alt="Lock">
+    <h3>Cycle Lock</h3>
+    <div class="price">₹599</div>
+    <div class="btn-group">
+      <button class="cart-btn" onclick="addToCart('Cycle Lock',599,'https://m.media-amazon.com/images/I/51hzSC+9wVL._SX679_.jpg')">Add to Cart</button>
+      <button class="buy" onclick="buyNow('Cycle Lock',599,'https://m.media-amazon.com/images/I/51hzSC+9wVL._SX679_.jpg')" >Buy Now</button>
+    </div>
+  </div>
+
+  <div class="product-card">
+    <img src="https://cdn.mos.cms.futurecdn.net/KzjBLgcHQph4yRyppa56fM-1920-80.jpg" alt="Sunglasses">
+    <h3>Cycling Sunglasses</h3>
+    <div class="price">₹899</div>
+    <div class="btn-group">
+      <button class="cart-btn" onclick="addToCart('Sunglasses',899,'https://cdn.mos.cms.futurecdn.net/KzjBLgcHQph4yRyppa56fM-1920-80.jpg')">Add to Cart</button>
+      <button class="buy" onclick="buyNow('Sunglasses',899,'https://cdn.mos.cms.futurecdn.net/KzjBLgcHQph4yRyppa56fM-1920-80.jpg')">Buy Now</button>
+    </div>
+  </div>
+
+   <div class="product-card">
+    <img src="https://m.media-amazon.com/images/I/41C479HHl5L._SL500_.jpg" alt="clothes">
+    <h3>Cycling's clothes</h3>
+    <div class="price">₹999</div>
+    <div class="btn-group">
+      <button class="cart-btn" onclick="addToCart('clothes',999,'https://m.media-amazon.com/images/I/41C479HHl5L._SL500_.jpg')">Add to Cart</button>
+      <button class="buy"  onclick="buyNow('clothes',999,'https://m.media-amazon.com/images/I/41C479HHl5L._SL500_.jpg')">Buy Now</button>
+    </div>
+  </div>
+
+   <div class="product-card">
+    <img src="https://images.nexusapp.co/assets/ac/73/ee/341057230.jpg" alt="grip">
+    <h3>Handle grip</h3>
+    <div class="price">₹299</div>
+    <div class="btn-group">
+      <button class="cart-btn" onclick="addToCart('Handle grip',299,'https://images.nexusapp.co/assets/ac/73/ee/341057230.jpg')">Add to Cart</button>
+      <button class="buy" onclick="buyNow('Handle grip',299,'https://images.nexusapp.co/assets/ac/73/ee/341057230.jpg')">Buy Now</button>
+    </div>
+  </div>
+
+   <div class="product-card">
+    <img src="https://tse1.mm.bing.net/th/id/OIP.4Y60ZaqtadUd7FptLOnVBAHaHi?pid=Api&P=0&h=180" alt="headband">
+    <h3>Sports headband</h3>
+    <div class="price">₹199</div>
+    <div class="btn-group">
+      <button class="cart-btn" onclick="addToCart('Sports headband',199,'https://tse1.mm.bing.net/th/id/OIP.4Y60ZaqtadUd7FptLOnVBAHaHi?pid=Api&P=0&h=180')">Add to Cart</button>
+      <button class="buy" onclick="buyNow('Sports headband',199,'https://tse1.mm.bing.net/th/id/OIP.4Y60ZaqtadUd7FptLOnVBAHaHi?pid=Api&P=0&h=180')">Buy Now</button>
+    </div>
+  </div>
+
+   <div class="product-card">
+    <img src="https://www.sportspar.de/media/image/ef/80/41/GX1668-2.jpg" alt="shoes">
+    <h3>Cycling shoes</h3>
+    <div class="price">₹899</div>
+    <div class="btn-group">
+      <button class="cart-btn" onclick="addToCart('Cycling shoes',899,'https://www.sportspar.de/media/image/ef/80/41/GX1668-2.jpg')">Add to Cart</button>
+      <button class="buy"  onclick="buyNow('Cycling shoes',899,'https://www.sportspar.de/media/image/ef/80/41/GX1668-2.jpg')">Buy Now</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+
+function addToCart(name, price, img){
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+  // check if product already exists
+  let existing = cart.find(item => item.name === name);
+
+  if(existing){
+    existing.qty += 1;
+  } else {
+    cart.push({
+      name: name,
+      price: price,
+      img: img,
+      qty: 1
+    });
+  }
+
+  localStorage.setItem("cart", JSON.stringify(cart));
+  alert(name + " added to cart!");
+}
+function buyNow(name, price, img) {
+  addToCart(name, price, img);
+  window.location.href = "{% url 'cart' %}";
+}
+
+
+</script>
+
+</body>
+</html>
+

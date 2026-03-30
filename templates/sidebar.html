@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+<style>
+    *{
+        margin:0px;
+        padding: 0px;
+    }
+
+.sidebar{
+width:230px;
+background:#0f172a;
+color:white;
+height:100vh;
+position:fixed;
+padding:20px;
+}
+
+.sidebar h2{
+text-align:center;
+margin-bottom:30px;
+color:#00c8ff;
+}
+
+.sidebar ul{
+list-style:none;
+padding:0;
+}
+
+.sidebar ul li{
+margin:15px 0;
+}
+
+.sidebar ul li a{
+color:white;
+text-decoration:none;
+font-size:17px;
+display:block;
+padding:10px;
+border-radius:5px;
+transition:.3s;
+}
+
+.sidebar ul li a:hover{
+background:#00c8ff;
+}
+
+</style>
+
+</head>
+<body>
+    
+    <!-- sidebar.html -->
+
+
+
+
+
+<div class="sidebar">
+
+<h2>Sports Galaxy</h2>
+
+<ul>
+
+<li><a href="{% url 'udashboard' %}"><i class="fa fa-home"></i> Dashboard</a></li>
+
+<li><a href="{% url 'dashboard' %}"><i class="fa fa-user"></i> My Profile</a></li>
+
+<li><a href="{% url 'orders' %}"><i class="fa fa-shopping-cart"></i>My Orders</a></li>
+
+<li><a href="{% url 'products' %}"><i class="fa fa-box"></i> My Products</a></li>
+
+<li><a href="{% url 'payments' %}"><i class="fa fa-credit-card"></i> Payment History</a></li>
+
+<li><a href="{% url 'ufeedback' %}"><i class="fa fa-comment"></i> Feedback</a></li>
+
+<li><a href="{% url 'home' %}"><i class="fa fa-sign-out-alt"></i> Logout</a></li>
+
+</ul>
+
+</div>
+</body>
+</html>
